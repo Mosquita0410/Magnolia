@@ -44,6 +44,22 @@ export default class Player extends Phaser.GameObjects.Container {
         this.add(this.sprite);
     }
 
+        // Escolhe animação e espelhamento conforme a direção
+    animate(moving) {
+        const side = this.facing === 'left' || this.facing === 'right';
+        const animKey = side ? 'walk-side' : `walk-${this.facing}`;
+        const idleFrame = { down: 0, up: 2, left: 4, right: 4 }[this.facing];
+
+        this.sprite.setFlipX(this.facing === 'left');
+
+        if (moving) {
+            this.sprite.play(animKey, true); // true = não reinicia se já está tocando
+        } else {
+            this.sprite.stop();
+            this.sprite.setFrame(idleFrame);
+        }
+    }
+
    // A arma em mãos agora vem da mochila
 get weapon() {
     return this.inventory.currentWeapon;
