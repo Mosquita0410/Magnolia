@@ -228,4 +228,12 @@ export default class WorldScene extends Phaser.Scene {
 
         if (this.player.isDead() && !this.gameOver) this.triggerGameOver();
     }
+
+    preload() {
+    this.load.spritesheet('magnolia', 'assets/characters/magnolia.png', {
+        frameWidth: 16,
+        frameHeight: 16
+    });
+}
+
 }
