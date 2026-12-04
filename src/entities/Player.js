@@ -132,6 +132,12 @@ justPressedSwitch() {
 
     // ---------- Update ----------
     update(delta) {
+
+            if (!this.canMove) {
+        this.body.setVelocity(0, 0);
+        this.animate(false);   // ← NOVA: fica parada durante o diálogo
+        return;
+}
         this.invulnTimer = Math.max(0, this.invulnTimer - delta);
         this.attackCooldown = Math.max(0, this.attackCooldown - delta);
 
@@ -165,5 +171,6 @@ justPressedSwitch() {
 
         const velocity = new Phaser.Math.Vector2(dx, dy).normalize().scale(this.speed);
         this.body.setVelocity(velocity.x, velocity.y);
+        this.animate(dx !== 0 || dy !== 0);
     }
 }
