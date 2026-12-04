@@ -14,6 +14,10 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     create() {
+                // Recortes manuais: add(nome, fonte, x, y, largura, altura)
+        const armas = this.textures.get('armas');
+        armas.add('facao', 0, 6, 43, 34, 7);
+        armas.add('faca', 0, 26, 53, 32, 6);
         for (const dir of ['down', 'up', 'left', 'right']) {
     this.anims.create({
         key: `zombie-walk-${dir}`,
