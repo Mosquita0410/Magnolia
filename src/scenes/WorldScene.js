@@ -14,6 +14,14 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     create() {
+        for (const dir of ['down', 'up', 'left', 'right']) {
+    this.anims.create({
+        key: `zombie-walk-${dir}`,
+        frames: this.anims.generateFrameNumbers(`zombie-${dir}`, { start: 0, end: 5 }),
+        frameRate: 6,
+        repeat: -1
+    });
+}
         this.physics.world.setBounds(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         this.add.rectangle(0, 0, WORLD_WIDTH, WORLD_HEIGHT, 0x3d4a3a).setOrigin(0);
 
