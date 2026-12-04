@@ -254,6 +254,7 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     preload() {
+        this.load.image('armas', 'assets/items/MiniGunPack1.png');
         for (const dir of ['down', 'up', 'left', 'right']) {
     this.load.spritesheet(`zombie-${dir}`, `assets/characters/spr_zombie_${dir}.png`, {
         frameWidth: 14,
