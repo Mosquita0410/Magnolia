@@ -28,11 +28,10 @@ export default class Zombie extends Phaser.GameObjects.Container {
     }
 
     buildPlaceholder() {
-    this.facing = 'down';
-    this.sprite = this.scene.add.sprite(0, -14, 'zombie-down', 0);
-    this.sprite.setScale(3); // mesmo zoom da Magnólia, pros pixels ficarem do mesmo tamanho
-    this.add(this.sprite);
-}
+        this.facing = 'down';
+        this.sprite = this.scene.add.sprite(0, -14, 'zombie-down', 0);
+        this.sprite.setScale(3); // mesmo zoom da Magnólia, pros pixels ficarem do mesmo tamanho
+        this.add(this.sprite);
     }
 
     // player = quem ele persegue | frozen = true durante diálogos
@@ -139,31 +138,30 @@ export default class Zombie extends Phaser.GameObjects.Container {
             duration: 500,
             onComplete: () => this.setActive(false).setVisible(false)
         });
+    }
 
-            update(delta, player, frozen) {
+    update(delta, player, frozen) {
         this.think(delta, player, frozen);
         this.animate();
     }
 
     // Olha pra onde o corpo está indo e escolhe o desenho
-animate() {
-    if (this.mode === 'dead') return;
+    animate() {
+        if (this.mode === 'dead') return;
 
-    const vx = this.body.velocity.x;
-    const vy = this.body.velocity.y;
-    const moving = Math.abs(vx) > 1 || Math.abs(vy) > 1;
+        const vx = this.body.velocity.x;
+        const vy = this.body.velocity.y;
+        const moving = Math.abs(vx) > 1 || Math.abs(vy) > 1;
 
-    if (moving && this.stunTimer <= 0) {
-        // Escolhe o eixo mais forte, pra diagonais não ficarem tremendo
-        if (Math.abs(vx) > Math.abs(vy)) this.facing = vx < 0 ? 'left' : 'right';
-        else this.facing = vy < 0 ? 'up' : 'down';
+        if (moving && this.stunTimer <= 0) {
+            // Escolhe o eixo mais forte, pra diagonais não ficarem tremendo
+            if (Math.abs(vx) > Math.abs(vy)) this.facing = vx < 0 ? 'left' : 'right';
+            else this.facing = vy < 0 ? 'up' : 'down';
 
-        this.sprite.play(`zombie-walk-${this.facing}`, true);
-    } else {
-        this.sprite.stop();
-        this.sprite.setTexture(`zombie-${this.facing}`, 0);
+            this.sprite.play(`zombie-walk-${this.facing}`, true);
+        } else {
+            this.sprite.stop();
+            this.sprite.setTexture(`zombie-${this.facing}`, 0);
+        }
     }
 }
-
-
-    }
