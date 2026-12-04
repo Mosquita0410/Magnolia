@@ -19,7 +19,7 @@ export default class WorldItem {
         if (FRAMES[weaponKey]) {
             this.sprite = scene.add.image(x, y, 'armas', FRAMES[weaponKey]).setScale(2);
         } else {
-            this.sprite = scene.add.rectangle(x, y, 14, 14, COLORS[weaponKey])
+            this.sprite = scene.add.rectangle(x, ygi, 14, 14, COLORS[weaponKey])
                 .setStrokeStyle(2, 0xf2e6d0);
         }
 
