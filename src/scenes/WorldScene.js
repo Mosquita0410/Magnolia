@@ -24,6 +24,22 @@ export default class WorldScene extends Phaser.Scene {
         this.zombies = [];
         this.gameOver = false;
 
+        // Cada animação usa dois quadros alternando
+    const walks = {
+        'walk-down': [0, 1],
+        'walk-up':   [2, 3],
+        'walk-side': [4, 5]   // esquerda usa esta também, só espelhada
+    };
+
+    for (const [key, frames] of Object.entries(walks)) {
+        this.anims.create({
+            key,
+            frames: this.anims.generateFrameNumbers('magnolia', { frames }),
+            frameRate: 6,
+            repeat: -1
+        });
+    }
+
         // "Casa"
         this.addObstacle(700, 300, 160, 120, 0x6b4a32);
 
