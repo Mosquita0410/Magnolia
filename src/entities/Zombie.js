@@ -28,15 +28,11 @@ export default class Zombie extends Phaser.GameObjects.Container {
     }
 
     buildPlaceholder() {
-        const s = this.scene;
-        this.add([
-            s.add.rectangle(-6, 12, 7, 12, 0x2a2a22),   // pernas
-            s.add.rectangle(6, 12, 7, 12, 0x2a2a22),
-            s.add.rectangle(0, 0, 19, 19, 0x5b6b4a),    // corpo
-            s.add.rectangle(0, -15, 15, 14, 0x8a9a7a),  // cabeça (pálida)
-            s.add.rectangle(-4, -15, 3, 3, 0x7a1f1f),   // olhos vermelhos
-            s.add.rectangle(4, -15, 3, 3, 0x7a1f1f)
-        ]);
+    this.facing = 'down';
+    this.sprite = this.scene.add.sprite(0, -14, 'zombie-down', 0);
+    this.sprite.setScale(3); // mesmo zoom da Magnólia, pros pixels ficarem do mesmo tamanho
+    this.add(this.sprite);
+}
     }
 
     // player = quem ele persegue | frozen = true durante diálogos
