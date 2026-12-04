@@ -13,9 +13,15 @@ export default class WorldItem {
         this.name = WEAPONS[weaponKey].name;
         this.picked = false;
 
-        // Visual: quadradinho com borda, pra destacar no chão
-        this.sprite = scene.add.rectangle(x, y, 14, 14, COLORS[weaponKey])
-            .setStrokeStyle(2, 0xf2e6d0);
+                // Armas que já têm desenho (a garrafa ainda usa o quadradinho)
+        const FRAMES = { faca: 'faca', facao: 'facao' };
+
+        if (FRAMES[weaponKey]) {
+            this.sprite = scene.add.image(x, y, 'armas', FRAMES[weaponKey]).setScale(2);
+        } else {
+            this.sprite = scene.add.rectangle(x, y, 14, 14, COLORS[weaponKey])
+                .setStrokeStyle(2, 0xf2e6d0);
+        }
 
         // Sobe e desce devagar, pra chamar atenção
         scene.tweens.add({
