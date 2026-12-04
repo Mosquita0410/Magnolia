@@ -246,6 +246,12 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     preload() {
+        for (const dir of ['down', 'up', 'left', 'right']) {
+    this.load.spritesheet(`zombie-${dir}`, `assets/characters/spr_zombie_${dir}.png`, {
+        frameWidth: 14,
+        frameHeight: 21
+    });
+}
     this.load.spritesheet('magnolia', 'assets/characters/magnolia.png', {
         frameWidth: 16,
         frameHeight: 16
