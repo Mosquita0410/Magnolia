@@ -38,17 +38,10 @@ export default class Player extends Phaser.GameObjects.Container {
         });
     }
 
-    buildPlaceholder() {
-        const s = this.scene;
-        this.add([
-            s.add.rectangle(-6, 12, 7, 12, 0x302820),
-            s.add.rectangle(6, 12, 7, 12, 0x302820),
-            s.add.rectangle(0, 0, 19, 19, 0x66745a),
-            s.add.rectangle(0, -15, 15, 14, 0xd9a77b),
-            s.add.rectangle(0, -22, 17, 7, 0x30201b),
-            s.add.rectangle(-4, -15, 2, 2, 0x171717),
-            s.add.rectangle(4, -15, 2, 2, 0x171717)
-        ]);
+        buildPlaceholder() {
+        this.sprite = this.scene.add.sprite(0, -16, 'magnolia', 0);
+        this.sprite.setScale(3); // 16px é pequeno pra tela de 960x540, então ampliamos 3x
+        this.add(this.sprite);
     }
 
    // A arma em mãos agora vem da mochila
