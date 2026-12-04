@@ -140,4 +140,30 @@ export default class Zombie extends Phaser.GameObjects.Container {
             onComplete: () => this.setActive(false).setVisible(false)
         });
 
+            update(delta, player, frozen) {
+        this.think(delta, player, frozen);
+        this.animate();
+    }
+
+    // Olha pra onde o corpo está indo e escolhe o desenho
+animate() {
+    if (this.mode === 'dead') return;
+
+    const vx = this.body.velocity.x;
+    const vy = this.body.velocity.y;
+    const moving = Math.abs(vx) > 1 || Math.abs(vy) > 1;
+
+    if (moving && this.stunTimer <= 0) {
+        // Escolhe o eixo mais forte, pra diagonais não ficarem tremendo
+        if (Math.abs(vx) > Math.abs(vy)) this.facing = vx < 0 ? 'left' : 'right';
+        else this.facing = vy < 0 ? 'up' : 'down';
+
+        this.sprite.play(`zombie-walk-${this.facing}`, true);
+    } else {
+        this.sprite.stop();
+        this.sprite.setTexture(`zombie-${this.facing}`, 0);
+    }
+}
+
+
     }
