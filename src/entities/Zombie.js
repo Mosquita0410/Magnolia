@@ -36,7 +36,7 @@ export default class Zombie extends Phaser.GameObjects.Container {
     }
 
     // player = quem ele persegue | frozen = true durante diálogos
-    update(delta, player, frozen) {
+    think(delta, player, frozen) {
         if (this.mode === 'dead') return;
 
         if (frozen) {
@@ -53,6 +53,7 @@ export default class Zombie extends Phaser.GameObjects.Container {
             }
             return;
         }
+
 
         const distance = Phaser.Math.Distance.Between(this.x, this.y, player.x, player.y);
         const playerAlive = !player.isDead();
@@ -138,5 +139,5 @@ export default class Zombie extends Phaser.GameObjects.Container {
             duration: 500,
             onComplete: () => this.setActive(false).setVisible(false)
         });
+
     }
-}
