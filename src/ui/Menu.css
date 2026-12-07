@@ -1,0 +1,215 @@
+@keyframes menu-blink {
+    50% { opacity: 0; }
+}
+
+/* ---------- Base de toda tela ---------- */
+.screen {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto; /* o #root ignora o mouse; as telas aceitam */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Press Start 2P', monospace;
+    color: #f2e6d0;
+    text-align: center;
+}
+
+.screen-dark {
+    background: radial-gradient(ellipse at center, #2a2118 0%, #141414 75%);
+}
+
+.screen-veil {
+    background: rgba(10, 8, 6, 0.72);
+}
+
+.screen-hint {
+    position: absolute;
+    bottom: 2.5cqw;
+    margin: 0;
+    font-size: 0.8cqw;
+    color: #8a7a62;
+}
+
+/* ---------- Título ---------- */
+.game-title {
+    margin: 0 0 1.5cqw;
+    font-size: 6.2cqw;
+    letter-spacing: 0.3cqw;
+    color: #e8c99b;
+    text-shadow: 0.4cqw 0.4cqw 0 #1a1410;
+}
+
+.game-subtitle {
+    margin: 0 0 7cqw;
+    font-size: 1.2cqw;
+    color: #c8a15f;
+}
+
+.gameover-title {
+    margin: 0 0 5cqw;
+    font-size: 4cqw;
+    color: #c85a4a;
+    text-shadow: 0.35cqw 0.35cqw 0 #1a1410;
+}
+
+/* ---------- Caixa com a borda dupla (igual à do diálogo) ---------- */
+.panel {
+    box-sizing: border-box;
+    padding: 3cqw 4cqw;
+    background: #2a1f17;
+    border: 0.5cqw solid #1a1410;
+    box-shadow:
+        0 0 0 0.35cqw #e8c99b,
+        0 0 0 0.85cqw #1a1410,
+        inset 0 0 0 0.3cqw #5a4a38;
+}
+
+.panel-title {
+    margin: 0 0 3cqw;
+    font-size: 1.8cqw;
+    color: #e8c99b;
+}
+
+/* ---------- Lista de opções ---------- */
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2cqw;
+}
+
+.menu-item {
+    position: relative;
+    padding: 0 2cqw;
+    font-size: 1.7cqw;
+    color: #a8977c;
+    cursor: pointer;
+}
+
+.menu-item-selected,
+.settings-row-selected {
+    color: #f2e6d0;
+}
+
+/* Setinha piscando ao lado da opção escolhida */
+.menu-item-selected::before,
+.settings-row-selected::before {
+    content: '';
+    position: absolute;
+    left: -0.4cqw;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 0.9cqw solid #e8c99b;
+    border-top: 0.6cqw solid transparent;
+    border-bottom: 0.6cqw solid transparent;
+    animation: menu-blink 0.9s steps(1) infinite;
+}
+
+/* ---------- Configurações ---------- */
+.settings {
+    width: 62cqw;
+}
+
+.settings-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1cqw 1.6cqw;
+    font-size: 1.4cqw;
+    color: #a8977c;
+    cursor: pointer;
+}
+
+.settings-row-selected::before {
+    left: -1.2cqw;
+}
+
+.settings-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35cqw;
+}
+
+.settings-arrow {
+    padding: 0 0.8cqw;
+    color: #e8c99b;
+    cursor: pointer;
+}
+
+.settings-seg {
+    width: 1.3cqw;
+    height: 1.3cqw;
+    background: #1a1410;
+}
+
+.settings-seg-on {
+    background: #c8a15f;
+}
+
+/* ---------- Créditos ---------- */
+.credits {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.credits-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7cqw;
+    padding: 100cqh 10cqw 45cqh; /* começa abaixo da tela e termina com folga */
+}
+
+.credits-group h3 {
+    margin: 0 0 2cqw;
+    font-size: 1.1cqw;
+    color: #c8a15f;
+}
+
+.credits-photo {
+    display: block;
+    width: 14cqw;
+    height: 14cqw;
+    margin: 0 auto 2.5cqw;
+    object-fit: cover;
+    image-rendering: pixelated;
+    border: 0.5cqw solid #1a1410;
+    box-shadow:
+        0 0 0 0.35cqw #e8c99b,
+        0 0 0 0.85cqw #1a1410;
+}
+
+.credits-name {
+    margin: 0.8cqw 0;
+    font-size: 1.9cqw;
+}
+
+.credits-handle {
+    margin: 0;
+    font-size: 1.1cqw;
+    color: #c8a15f;
+}
+
+.credits-asset {
+    margin: 0 0 1.4cqw;
+    font-size: 0.85cqw;
+    line-height: 2;
+    color: #a8977c;
+}
+
+.credits-dedication-name {
+    margin: 0 0 2cqw;
+    font-size: 2.4cqw;
+    color: #e8c99b;
+}
+
+.credits-dedication-text {
+    max-width: 50cqw;
+    margin: 0 auto;
+    font-size: 1.1cqw;
+    line-height: 2;
+}
