@@ -40,7 +40,7 @@ export default class Player extends Phaser.GameObjects.Container {
     }
 
         buildPlaceholder() {
-        this.sprite = this.scene.add.sprite(0, -16, 'magnolia', 0);
+        this.sprite = this.scene.add.sprite(0, -16, 'personagens', frameOf(MAGNOLIA_ROW, 0));
         this.sprite.setScale(3); // 16px é pequeno pra tela de 960x540, então ampliamos 3x
         this.add(this.sprite);
     }
