@@ -199,9 +199,12 @@
          "firstgid":1,
          "name":"casa2",
          "columns":30,
-         "tilecount":896,
+         "tilecount":600,
          "tilewidth":16,
-         "tileheight":16
+         "tileheight":16,
+         "image":"assets/tilesets/InteriorTilesLITE.png",
+         "imagewidth":480,
+         "imageheight":320
         }, 
         {
          "firstgid":897,
@@ -209,7 +212,10 @@
          "columns":30,
          "tilecount":110,
          "tilewidth":16,
-         "tileheight":16
+         "tileheight":16,
+         "image":"assets/tilesets/InteriorTilesLITE.png",
+         "imagewidth":480,
+         "imageheight":320
         }],
  "tilewidth":16,
  "type":"map",
