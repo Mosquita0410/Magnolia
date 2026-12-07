@@ -1,6 +1,5 @@
 import { gameEvents } from './events.js';
-
-const CHARS_PER_SECOND = 40; // velocidade da digitação (aumente = mais rápido)
+import { settings } from './settings.js'
 
 export default class DialogSystem {
     constructor() {
