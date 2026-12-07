@@ -49,7 +49,8 @@ export default class Player extends Phaser.GameObjects.Container {
     animate(moving) {
         const side = this.facing === 'left' || this.facing === 'right';
         const animKey = side ? 'walk-side' : `walk-${this.facing}`;
-        const idleFrame = { down: 0, up: 2, left: 4, right: 4 }[this.facing];
+        const idleCol = { down: 0, up: 1, left: 2, right: 2 }[this.facing];
+        const idleFrame = frameOf(MAGNOLIA_ROW, idleCol);
 
         this.sprite.setFlipX(this.facing === 'left');
 
