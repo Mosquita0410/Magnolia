@@ -1,5 +1,5 @@
 import { gameEvents } from './events.js';
-import { settings } from './settings.js'
+import { settings } from './settings.js';
 
 export default class DialogSystem {
     constructor() {
@@ -38,7 +38,7 @@ export default class DialogSystem {
         this.elapsed += delta;
 
         const target = Math.min(
-            Math.floor((this.elapsed / 1000) * CHARS_PER_SECOND),
+            Math.floor((this.elapsed / 1000) * settings.textSpeed),
             this.fullText.length
         );
 
