@@ -29,4 +29,4 @@ export function setSetting(key, value) {
     }
 
     gameEvents.emit('settings:change', { ...settings });
-}s
+}
