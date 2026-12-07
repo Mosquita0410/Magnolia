@@ -75,12 +75,11 @@ export default class HouseScene extends Phaser.Scene {
         // Liga cada tileset do mapa à sua imagem (pela ordem)
         const tilesets = [];
         map.tilesets.forEach((tileset, i) => {
-            const image = TILESET_IMAGES[i];
-
-            if (!image) {
-                console.warn(`Tileset "${tileset.name}" ainda sem imagem configurada.`);
-                return;
-            }
+            // Alguns mapas exportados pelo Tiled deixam os tilesets como arquivos
+            // externos (tsx). Quando a segunda imagem não existe, reutiliza o
+            // tileset disponível em vez de deixar todas as camadas vazias.
+            const image = TILESET_IMAGES[Math.min(i, TILESET_IMAGES.length - 1)];
+            if (!image) return;
 
             const added = map.addTilesetImage(tileset.name, image.key);
             if (added) tilesets.push(added);

@@ -38,15 +38,15 @@ export function stopGame() {
 
 export function pauseGame() {
     if (!game) return;
-    const scene = game.scene.getScene('WorldScene');
+    const scene = game.scene.getScene(MAIN_SCENE);
     scene.input.keyboard.enabled = false; // não ouve teclas enquanto pausado
-    game.scene.pause('WorldScene');
+    game.scene.pause(MAIN_SCENE);
 }
 
 export function resumeGame() {
     if (!game) return;
-    const scene = game.scene.getScene('WorldScene');
-    game.scene.resume('WorldScene');
+    const scene = game.scene.getScene(MAIN_SCENE);
+    game.scene.resume(MAIN_SCENE);
     scene.input.keyboard.enabled = true;
     // Esquece teclas apertadas durante a pausa (evita ataque fantasma)
     scene.input.keyboard.resetKeys();
@@ -54,5 +54,5 @@ export function resumeGame() {
 
 export function restartGame() {
     if (!game) return;
-    game.scene.getScene('WorldScene').scene.restart();
+    game.scene.getScene(MAIN_SCENE).scene.restart();
 }

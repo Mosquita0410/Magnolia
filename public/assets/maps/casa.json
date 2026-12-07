@@ -197,11 +197,19 @@
  "tilesets":[
         {
          "firstgid":1,
-         "source":"casa2.tsx"
+         "name":"casa2",
+         "columns":30,
+         "tilecount":896,
+         "tilewidth":16,
+         "tileheight":16
         }, 
         {
          "firstgid":897,
-         "source":"Casa.tsx"
+         "name":"Casa",
+         "columns":30,
+         "tilecount":110,
+         "tilewidth":16,
+         "tileheight":16
         }],
  "tilewidth":16,
  "type":"map",
