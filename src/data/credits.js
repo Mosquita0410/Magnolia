@@ -5,7 +5,7 @@ export const TEAM = [
         people: [{
             name: 'Mosquita',
             handle: '@papa_mosquita',
-            photo: 'assets/ui/mosquita.png'
+            photo: 'assets/ui/mosquita.jpg'
         }]
     },
     { role: 'Programação', people: [{ name: 'Mosquita' }, { name: 'Melyssa' }] },
@@ -14,7 +14,7 @@ export const TEAM = [
 
 export const DEDICATION = {
     name: 'Ísis Gabryelle',
-    text: 'Escreva aqui a frase da homenagem.'
+    text: 'Amor, eu te amo. Obrigada por tudo, por me apoiar e me incentivar a criar este jogo. Você é a melhor pessoa do mundo e eu sou muito grata por ter você na minha vida.'
 };
 
 // Arte e sons de terceiros: preencha autor e licença de cada um
