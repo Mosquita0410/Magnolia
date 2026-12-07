@@ -23,5 +23,5 @@ export const ASSETS = [
     { what: 'Zumbi', author: '?', license: '?' },
     { what: 'Interiores (InteriorTilesLITE)', author: '?', license: '?' },
     { what: 'Armas (MiniGunPack1)', author: '?', license: '?' },
-    { what: 'Explosão', author: '?', license: '?' }
+    { what: 'Explosão', author: 'Daniel Cook', license: '?' }
 ];
