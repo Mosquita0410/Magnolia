@@ -289,7 +289,7 @@ export default class WorldScene extends Phaser.Scene {
         frameHeight: 21
     });
 }
-    this.load.spritesheet('magnolia', 'assets/characters/magnolia.png', {
+    this.load.spritesheet('personagens', 'assets/characters/personagens.png', {
         frameWidth: 16,
         frameHeight: 16
     });
