@@ -129,6 +129,7 @@ export default class Zombie extends Phaser.GameObjects.Container {
 
     die() {
         this.mode = 'dead';
+        this.scene.playEffect(this.x, this.y);
         this.body.setVelocity(0, 0);
         this.body.enable = false; // para de colidir
 
