@@ -25,6 +25,13 @@ export default class WorldScene extends Phaser.Scene {
         frameRate: 6,
         repeat: -1
     });
+    this.anims.create({
+    key: 'explosao',
+    frames: this.anims.generateFrameNumbers('explosao', { start: 0, end: 6 }),
+    frameRate: 14,
+    repeat: 0 // toca uma vez só
+});
+
 }
         this.physics.world.setBounds(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         this.add.rectangle(0, 0, WORLD_WIDTH, WORLD_HEIGHT, 0x3d4a3a).setOrigin(0);
