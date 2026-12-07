@@ -39,6 +39,7 @@ export default class WorldScene extends Phaser.Scene {
     frameRate: 14,
     repeat: 0 // toca uma vez só
 });
+    this.firstKillDone = false;
 
 }
         this.physics.world.setBounds(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
