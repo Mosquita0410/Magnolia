@@ -1,4 +1,5 @@
 import { WEAPONS } from '../data/weapons.js';
+import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
 
 // Cor provisória de cada arma no chão (depois viram sprites)
 const COLORS = {
