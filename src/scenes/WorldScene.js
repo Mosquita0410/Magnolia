@@ -221,16 +221,11 @@ export default class WorldScene extends Phaser.Scene {
     }
 
     triggerGameOver() {
-        this.gameOver = true;
+    this.gameOver = true;
 
-        this.add.text(480, 270, 'MAGNÓLIA CAIU.', {
-            fontSize: '40px',
-            color: '#c85a4a',
-            fontStyle: 'bold'
-        }).setOrigin(0.5).setScrollFactor(0).setDepth(100);
-
-        this.time.delayedCall(2500, () => this.scene.restart());
-    }
+    // Espera um instante antes de mostrar a tela
+    this.time.delayedCall(1200, () => gameEvents.emit('game:over'));
+}
 
     // ---------- Aviso rápido (o resto do HUD agora é React) ----------
     createToast() {
