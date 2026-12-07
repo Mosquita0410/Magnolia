@@ -269,6 +269,11 @@ export default class WorldScene extends Phaser.Scene {
         frameWidth: 16,
         frameHeight: 16
     });
+
+    this.load.spritesheet('explosao', 'assets/effects/explosao.png', {
+    frameWidth: 48,
+    frameHeight: 48
+});
 }
 
 }
