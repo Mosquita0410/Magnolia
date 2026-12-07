@@ -184,6 +184,17 @@ export default class WorldScene extends Phaser.Scene {
             if (Phaser.Geom.Intersects.RectangleToRectangle(area, zombie.getHitRect())) {
                 zombie.takeHit(weapon.damage, this.player.x, this.player.y, weapon.knockback);
                 hitSomething = true;
+                if (zombie.mode === 'dead' && !this.firstKillDone) {
+            this.firstKillDone = true;
+
+            // Espera a explosão aparecer antes da fala
+            this.time.delayedCall(700, () => {
+                this.dialog.open([
+                    'Que exagero.',
+                    'Eu só queria uma cerveja.'
+                ]);
+            });
+}
             }
         }
 
