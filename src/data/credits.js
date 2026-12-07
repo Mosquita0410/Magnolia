@@ -20,7 +20,7 @@ export const DEDICATION = {
 // Arte e sons de terceiros: preencha autor e licença de cada um
 export const ASSETS = [
     { what: 'Personagem (BitEra Cute Character)', author: 'Imogia Games', license: '?' },
-    { what: 'Zumbi', author: '?', license: '?' },
+    { what: 'Zumbi', author: 'Raijin', license: '?' },
     { what: 'Interiores (InteriorTilesLITE)', author: '?', license: '?' },
     { what: 'Armas (MiniGunPack1)', author: '6666', license: '?' },
     { what: 'Explosão', author: 'Daniel Cook', license: '?' }
