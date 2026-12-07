@@ -12,6 +12,14 @@ export default class WorldScene extends Phaser.Scene {
     constructor() {
         super('WorldScene');
     }
+    // Toca o efeito numa posição e se apaga sozinho no final
+    playEffect(x, y) {
+        const fx = this.add.sprite(x, y - 10, 'explosao')
+            .setScale(1.5)
+            .setDepth(50);
+        fx.play('explosao');
+        fx.once('animationcomplete', () => fx.destroy());
+}
 
     create() {
                 // Recortes manuais: add(nome, fonte, x, y, largura, altura)
