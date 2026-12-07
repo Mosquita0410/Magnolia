@@ -1,5 +1,9 @@
 import Phaser from 'phaser';
 import WorldScene from './scenes/WorldScene.js';
+import HouseScene from './scenes/HouseScene.js';
+
+// Cena que o jogo usa pra pausar, continuar e reiniciar
+const MAIN_SCENE = 'HouseScene';
 
 let game = null;
 
@@ -18,7 +22,7 @@ export function startGame() {
             default: 'arcade',
             arcade: { debug: true } // desligue no final
         },
-        scene: [WorldScene],
+        scene: [HouseScene, WorldScene],
         scale: {
             mode: Phaser.Scale.FIT,
             autoCenter: Phaser.Scale.CENTER_BOTH
