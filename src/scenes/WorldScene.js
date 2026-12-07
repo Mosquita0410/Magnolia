@@ -4,6 +4,7 @@ import Zombie from '../entities/Zombie.js';
 import Interactable from '../entities/Interactable.js';
 import WorldItem from '../entities/WorldItem.js';
 import DialogSystem from '../systems/DialogSystem.js';
+import { gameEvents } from '../systems/events.js';
 
 const WORLD_WIDTH = 1920;
 const WORLD_HEIGHT = 1080;
