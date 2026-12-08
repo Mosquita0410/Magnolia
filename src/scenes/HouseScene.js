@@ -49,15 +49,11 @@ export default class HouseScene extends Phaser.Scene {
         this.physics.world.setBounds(0, 0, worldWidth, worldHeight);
 
         this.loadCollisions(map);
-        this.blockEmptySpace(map);
         this.loadInteractions(map);
 
         const spawn = this.findSpawn(map);
         this.player = new Player(this, spawn.x * ZOOM, spawn.y * ZOOM);
         this.physics.add.collider(this.player, this.obstacles);
-        if (this.collisionLayer) {
-            this.physics.add.collider(this.player, this.collisionLayer);
-        }
 
         this.cameras.main.setBackgroundColor('#141414');
         this.cameras.main.setBounds(0, 0, worldWidth, worldHeight);
@@ -68,24 +64,17 @@ export default class HouseScene extends Phaser.Scene {
     buildMap() {
         const map = this.make.tilemap({ key: 'casa' });
 
-        const tileset = map.addTilesetImage('casa2', 'tileset-casa2');
-        if (!tileset) {
-            throw new Error('Não foi possível carregar o tileset casa2 do mapa.');
+        // Liga cada tileset do mapa à sua imagem (pela ordem)
+        // Liga cada tileset do mapa à sua imagem
+        const tilesets = [];
+        for (const tileset of map.tilesets) {
+            const added = map.addTilesetImage(tileset.name, `tileset-${tileset.name}`);
+            if (added) tilesets.push(added);
         }
 
-        const tilesets = [tileset];
+        // Desenha todas as camadas de blocos, na ordem do Tiled (de baixo pra cima)
         for (const layerData of map.layers) {
-            const layer = map.createLayer(layerData.name, tilesets, 0, 0);
-            if (!layer) continue;
-
-            layer.setScale(ZOOM);
-
-            // A camada "colisao" é invisível, mas seus tiles continuam sólidos.
-            if (layerData.name === 'colisao') {
-                layer.setVisible(false);
-                layer.setCollisionByExclusion([-1]);
-                this.collisionLayer = layer;
-            }
+            map.createLayer(layerData.name, tilesets, 0, 0)?.setScale(ZOOM);
         }
 
         return map;
@@ -158,34 +147,6 @@ export default class HouseScene extends Phaser.Scene {
                 frameRate: 6,
                 repeat: -1
             });
-        }
-    }
-
-    // Toda célula sem nenhum desenho (o "vazio" preto) vira parede
-    blockEmptySpace(map) {
-        const tw = map.tileWidth * ZOOM;
-        const th = map.tileHeight * ZOOM;
-
-        for (let y = 0; y < map.height; y++) {
-            let startX = null;
-
-            for (let x = 0; x <= map.width; x++) {
-                const empty = x < map.width &&
-                    map.layers.every((layer) => !map.hasTileAt(x, y, layer.name));
-
-                if (empty && startX === null) startX = x;
-
-                if (!empty && startX !== null) {
-                    const width = (x - startX) * tw;
-                    const rect = this.add.rectangle(
-                        startX * tw + width / 2,
-                        y * th + th / 2,
-                        width, th, 0x000000, 0
-                    );
-                    this.obstacles.add(rect);
-                    startX = null;
-                }
-            }
         }
     }
 
