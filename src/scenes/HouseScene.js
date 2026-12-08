@@ -56,8 +56,8 @@ export default class HouseScene extends Phaser.Scene {
         this.player = new Player(this, spawn.x * ZOOM, spawn.y * ZOOM);
         this.physics.add.collider(this.player, this.obstacles);
         if (this.collisionLayer) {
-        this.physics.add.collider(this.player, this.collisionLayer);
-    }
+            this.physics.add.collider(this.player, this.collisionLayer);
+        }
 
         this.cameras.main.setBackgroundColor('#141414');
         this.cameras.main.setBounds(0, 0, worldWidth, worldHeight);
@@ -68,26 +68,24 @@ export default class HouseScene extends Phaser.Scene {
     buildMap() {
         const map = this.make.tilemap({ key: 'casa' });
 
-        // Liga cada tileset do mapa à sua imagem (pela ordem)
-        // Liga cada tileset do mapa à sua imagem
-        const tilesets = [];
+        const tileset = map.addTilesetImage('casa2', 'tileset-casa2');
+        if (!tileset) {
+            throw new Error('Não foi possível carregar o tileset casa2 do mapa.');
+        }
+
+        const tilesets = [tileset];
         for (const layerData of map.layers) {
-    const layer = map.createLayer(layerData.name, tilesets, 0, 0);
-    if (!layer) continue;
+            const layer = map.createLayer(layerData.name, tilesets, 0, 0);
+            if (!layer) continue;
 
-    layer.setScale(ZOOM);
+            layer.setScale(ZOOM);
 
-    // Camada "colisao": invisível, mas tudo que foi pintado nela é sólido
-    if (layerData.name === 'colisao') {
-        layer.setVisible(false);
-        layer.setCollisionByExclusion([-1]);
-        this.collisionLayer = layer;
-    }
-}
-
-        // Desenha todas as camadas de blocos, na ordem do Tiled (de baixo pra cima)
-        for (const layerData of map.layers) {
-            map.createLayer(layerData.name, tilesets, 0, 0)?.setScale(ZOOM);
+            // A camada "colisao" é invisível, mas seus tiles continuam sólidos.
+            if (layerData.name === 'colisao') {
+                layer.setVisible(false);
+                layer.setCollisionByExclusion([-1]);
+                this.collisionLayer = layer;
+            }
         }
 
         return map;
@@ -164,32 +162,32 @@ export default class HouseScene extends Phaser.Scene {
     }
 
     // Toda célula sem nenhum desenho (o "vazio" preto) vira parede
-blockEmptySpace(map) {
-    const tw = map.tileWidth * ZOOM;
-    const th = map.tileHeight * ZOOM;
+    blockEmptySpace(map) {
+        const tw = map.tileWidth * ZOOM;
+        const th = map.tileHeight * ZOOM;
 
-    for (let y = 0; y < map.height; y++) {
-        let startX = null;
+        for (let y = 0; y < map.height; y++) {
+            let startX = null;
 
-        for (let x = 0; x <= map.width; x++) {
-            const empty = x < map.width &&
-                map.layers.every((layer) => !map.hasTileAt(x, y, layer.name));
+            for (let x = 0; x <= map.width; x++) {
+                const empty = x < map.width &&
+                    map.layers.every((layer) => !map.hasTileAt(x, y, layer.name));
 
-            if (empty && startX === null) startX = x; // começou um trecho vazio
+                if (empty && startX === null) startX = x;
 
-            if (!empty && startX !== null) {          // acabou: cria um bloco só
-                const width = (x - startX) * tw;
-                const rect = this.add.rectangle(
-                    startX * tw + width / 2,
-                    y * th + th / 2,
-                    width, th, 0x000000, 0
-                );
-                this.obstacles.add(rect);
-                startX = null;
+                if (!empty && startX !== null) {
+                    const width = (x - startX) * tw;
+                    const rect = this.add.rectangle(
+                        startX * tw + width / 2,
+                        y * th + th / 2,
+                        width, th, 0x000000, 0
+                    );
+                    this.obstacles.add(rect);
+                    startX = null;
+                }
             }
         }
     }
-}
 
     // ---------- Loop principal ----------
     update(time, delta) {
