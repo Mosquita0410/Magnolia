@@ -42,7 +42,14 @@
  "tilesets":[
         {
          "firstgid":1,
-         "source":"..\/casa2.tsx"
+         "name":"casa2",
+         "tilewidth":16,
+         "tileheight":16,
+         "tilecount":600,
+         "columns":30,
+         "image":"assets/tilesets/InteriorTilesLITE.png",
+         "imagewidth":480,
+         "imageheight":320
         }],
  "tilewidth":16,
  "type":"map",

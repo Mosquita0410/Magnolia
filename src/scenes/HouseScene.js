@@ -31,24 +31,8 @@ export default class HouseScene extends Phaser.Scene {
         frameHeight: 16
     });
 
+    this.load.image('tileset-casa2', 'assets/tilesets/InteriorTilesLITE.png');
     this.load.tilemapTiledJSON('casa', 'assets/maps/casa.json');
-
-    // Quando o mapa terminar de carregar, lemos dele quais imagens de tileset
-    // ele usa e carregamos todas (da pasta assets/tilesets)
-    this.load.once('filecomplete-tilemapJSON-casa', () => {
-        const data = this.cache.tilemap.get('casa').data;
-
-        for (const tileset of data.tilesets) {
-            if (!tileset.image) {
-                console.warn('Tileset sem imagem no JSON (falta incorporar?):', tileset);
-                continue;
-            }
-
-            // Só o nome do arquivo, ignorando o caminho que o Tiled gravou
-            const fileName = tileset.image.split(/[\\/]/).pop();
-            this.load.image(`tileset-${tileset.name}`, `assets/tilesets/${fileName}`);
-        }
-    });
 }
 
     create() {
@@ -87,16 +71,6 @@ export default class HouseScene extends Phaser.Scene {
             const added = map.addTilesetImage(tileset.name, `tileset-${tileset.name}`);
             if (added) tilesets.push(added);
         }
-        map.tilesets.forEach((tileset, i) => {
-            // Alguns mapas exportados pelo Tiled deixam os tilesets como arquivos
-            // externos (tsx). Quando a segunda imagem não existe, reutiliza o
-            // tileset disponível em vez de deixar todas as camadas vazias.
-            const image = TILESET_IMAGES[Math.min(i, TILESET_IMAGES.length - 1)];
-            if (!image) return;
-
-            const added = map.addTilesetImage(tileset.name, image.key);
-            if (added) tilesets.push(added);
-        });
 
         // Desenha todas as camadas de blocos, na ordem do Tiled (de baixo pra cima)
         for (const layerData of map.layers) {
