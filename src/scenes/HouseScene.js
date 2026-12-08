@@ -81,7 +81,12 @@ export default class HouseScene extends Phaser.Scene {
         const map = this.make.tilemap({ key: 'casa' });
 
         // Liga cada tileset do mapa à sua imagem (pela ordem)
+        // Liga cada tileset do mapa à sua imagem
         const tilesets = [];
+        for (const tileset of map.tilesets) {
+            const added = map.addTilesetImage(tileset.name, `tileset-${tileset.name}`);
+            if (added) tilesets.push(added);
+        }
         map.tilesets.forEach((tileset, i) => {
             // Alguns mapas exportados pelo Tiled deixam os tilesets como arquivos
             // externos (tsx). Quando a segunda imagem não existe, reutiliza o
