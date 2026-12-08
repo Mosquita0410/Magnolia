@@ -123,7 +123,8 @@ export default class HouseScene extends Phaser.Scene {
 
     // Camada de objetos "spawns": um ponto chamado "magnolia"
     findSpawn(map) {
-        const point = map.findObject('spawns', (obj) => obj.name === 'magnolia');
+        const layer = map.getObjectLayer('spawns');
+        const point = layer?.objects.find((obj) => obj.name === 'magnolia');
         return point ? { x: point.x, y: point.y } : DEFAULT_SPAWN;
     }
 
