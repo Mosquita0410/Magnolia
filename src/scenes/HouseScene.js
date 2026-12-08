@@ -6,12 +6,7 @@ import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
 
 const ZOOM = 3; // mesmo zoom da Magnólia: cada pixel do desenho vira 3
 
-// Imagem de cada tileset, NA MESMA ORDEM em que aparecem no Tiled
-const TILESET_IMAGES = [
-    { key: 'tiles-interior', file: 'assets/tilesets/InteriorTilesLITE.png' }
-    // Quando souber o nome da imagem do segundo tileset, descomente e ajuste:
-    // , { key: 'tiles-casa', file: 'assets/tilesets/NOME-DA-IMAGEM.png' }
-];
+
 
 // Onde a Magnólia nasce se o mapa não tiver um ponto "magnolia"
 // (em pixels do desenho original: este é o corredor do meio)
@@ -31,17 +26,30 @@ export default class HouseScene extends Phaser.Scene {
     }
 
     preload() {
-        this.load.spritesheet('personagens', 'assets/characters/personagens.png', {
-            frameWidth: 16,
-            frameHeight: 16
-        });
+    this.load.spritesheet('personagens', 'assets/characters/personagens.png', {
+        frameWidth: 16,
+        frameHeight: 16
+    });
 
-        this.load.tilemapTiledJSON('casa', 'assets/maps/casa.json');
+    this.load.tilemapTiledJSON('casa', 'assets/maps/casa.json');
 
-        for (const tileset of TILESET_IMAGES) {
-            this.load.image(tileset.key, tileset.file);
+    // Quando o mapa terminar de carregar, lemos dele quais imagens de tileset
+    // ele usa e carregamos todas (da pasta assets/tilesets)
+    this.load.once('filecomplete-tilemapJSON-casa', () => {
+        const data = this.cache.tilemap.get('casa').data;
+
+        for (const tileset of data.tilesets) {
+            if (!tileset.image) {
+                console.warn('Tileset sem imagem no JSON (falta incorporar?):', tileset);
+                continue;
+            }
+
+            // Só o nome do arquivo, ignorando o caminho que o Tiled gravou
+            const fileName = tileset.image.split(/[\\/]/).pop();
+            this.load.image(`tileset-${tileset.name}`, `assets/tilesets/${fileName}`);
         }
-    }
+    });
+}
 
     create() {
         this.createAnimations();
