@@ -55,6 +55,9 @@ export default class HouseScene extends Phaser.Scene {
         const spawn = this.findSpawn(map);
         this.player = new Player(this, spawn.x * ZOOM, spawn.y * ZOOM);
         this.physics.add.collider(this.player, this.obstacles);
+        if (this.collisionLayer) {
+        this.physics.add.collider(this.player, this.collisionLayer);
+    }
 
         this.cameras.main.setBackgroundColor('#141414');
         this.cameras.main.setBounds(0, 0, worldWidth, worldHeight);
