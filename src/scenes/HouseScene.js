@@ -49,6 +49,7 @@ export default class HouseScene extends Phaser.Scene {
         this.physics.world.setBounds(0, 0, worldWidth, worldHeight);
 
         this.loadCollisions(map);
+        this.blockEmptySpace(map);
         this.loadInteractions(map);
 
         const spawn = this.findSpawn(map);
