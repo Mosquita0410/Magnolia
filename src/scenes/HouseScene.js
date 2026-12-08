@@ -68,10 +68,19 @@ export default class HouseScene extends Phaser.Scene {
         // Liga cada tileset do mapa à sua imagem (pela ordem)
         // Liga cada tileset do mapa à sua imagem
         const tilesets = [];
-        for (const tileset of map.tilesets) {
-            const added = map.addTilesetImage(tileset.name, `tileset-${tileset.name}`);
-            if (added) tilesets.push(added);
-        }
+        for (const layerData of map.layers) {
+    const layer = map.createLayer(layerData.name, tilesets, 0, 0);
+    if (!layer) continue;
+
+    layer.setScale(ZOOM);
+
+    // Camada "colisao": invisível, mas tudo que foi pintado nela é sólido
+    if (layerData.name === 'colisao') {
+        layer.setVisible(false);
+        layer.setCollisionByExclusion([-1]);
+        this.collisionLayer = layer;
+    }
+}
 
         // Desenha todas as camadas de blocos, na ordem do Tiled (de baixo pra cima)
         for (const layerData of map.layers) {
