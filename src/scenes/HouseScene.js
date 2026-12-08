@@ -4,7 +4,7 @@ import Interactable from '../entities/Interactable.js';
 import DialogSystem from '../systems/DialogSystem.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
 
-const ZOOM = 3; // mesmo zoom da Magnólia: cada pixel do desenho vira 3
+const ZOOM = 2; // mesmo zoom da Magnólia: cada pixel do desenho vira 3
 
 
 
