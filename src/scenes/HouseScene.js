@@ -49,6 +49,7 @@ export default class HouseScene extends Phaser.Scene {
         this.physics.world.setBounds(0, 0, worldWidth, worldHeight);
 
         this.loadCollisions(map);
+        this.blockEmptySpace(map);
         this.loadInteractions(map);
 
         const spawn = this.findSpawn(map);
@@ -150,6 +151,37 @@ export default class HouseScene extends Phaser.Scene {
         }
     }
 
+    // Toda célula sem nenhum desenho (o "vazio" preto) vira parede
+    blockEmptySpace(map) {
+        const tw = map.tileWidth * ZOOM;
+        const th = map.tileHeight * ZOOM;
+
+        for (let y = 0; y < map.height; y++) {
+            let startX = null;
+
+            for (let x = 0; x <= map.width; x++) {
+                const empty = x < map.width &&
+                    map.layers.every((layer) => !map.hasTileAt(x, y, layer.name));
+
+                if (empty && startX === null) startX = x;
+
+                if (!empty && startX !== null) {
+                    const width = (x - startX) * tw;
+                    const rect = this.add.rectangle(
+                        startX * tw + width / 2,
+                        y * th + th / 2,
+                        width,
+                        th,
+                        0x000000,
+                        0
+                    );
+                    this.obstacles.add(rect);
+                    startX = null;
+                }
+            }
+        }
+    }
+
     // ---------- Loop principal ----------
     update(time, delta) {
         this.dialog.update(delta);
@@ -173,32 +205,5 @@ export default class HouseScene extends Phaser.Scene {
             this.physics.overlap(this.player, item.zone)
         );
         if (target) this.dialog.open(target.lines);
-    }
-}
-// Toda célula sem nenhum desenho (o "vazio" preto) vira parede
-blockEmptySpace(map) {
-    const tw = map.tileWidth * ZOOM;
-    const th = map.tileHeight * ZOOM;
-
-    for (let y = 0; y < map.height; y++) {
-        let startX = null;
-
-        for (let x = 0; x <= map.width; x++) {
-            const empty = x < map.width &&
-                map.layers.every((layer) => !map.hasTileAt(x, y, layer.name));
-
-            if (empty && startX === null) startX = x; // começou um trecho vazio
-
-            if (!empty && startX !== null) {          // acabou: cria um bloco só
-                const width = (x - startX) * tw;
-                const rect = this.add.rectangle(
-                    startX * tw + width / 2,
-                    y * th + th / 2,
-                    width, th, 0x000000, 0
-                );
-                this.obstacles.add(rect);
-                startX = null;
-            }
-        }
     }
 }
