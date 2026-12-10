@@ -112,7 +112,13 @@ for (const [key, cols] of Object.entries(walks)) {
         this.addWorldItem(1600, 300, 'facao');
         this.addWorldItem(1250, 900, 'garrafa');
 
-        this.player = new Player(this, 480, 270);
+                // Onde ela aparece, conforme a porta por onde veio
+        const spawns = { casa: { x: 700, y: 420 } };
+        const spawn = spawns[this.spawnName] || { x: 480, y: 270 };
+        this.player = new Player(this, spawn.x, spawn.y);
+
+        // Porta de volta pra casa (embaixo do retângulo marrom)
+        this.addDoor(700, 372, 80, 30, 'HouseScene', 'porta');
         this.physics.add.collider(this.player, this.obstacles);
 
         // Zumbis de teste
