@@ -153,6 +153,11 @@ for (const [key, cols] of Object.entries(walks)) {
         this.obstacles.add(rect);
     }
 
+    addSolid(x, y, width, height) {
+        const rect = this.add.rectangle(x, y, width, height, 0x000000, 0);
+        this.obstacles.add(rect);
+    }
+
     addInteractable(x, y, width, height, data) {
         this.interactables.push(new Interactable(this, x, y, width, height, data));
     }
