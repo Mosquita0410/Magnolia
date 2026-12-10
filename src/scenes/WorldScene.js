@@ -130,7 +130,12 @@ for (const [key, cols] of Object.entries(walks)) {
         
 
         this.createToast();
+        
     }
+
+    addDoor(x, y, width, height, destino, spawn, lines = null) {
+    this.doors.push(new Door(this, x, y, width, height, { destino, spawn, lines }));
+}
 
     addObstacle(x, y, width, height, color) {
         const rect = this.add.rectangle(x, y, width, height, color);
