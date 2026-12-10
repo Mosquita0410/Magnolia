@@ -14,8 +14,15 @@ const WORLD_HEIGHT = 1080;
 
 export default class WorldScene extends Phaser.Scene {
     constructor() {
-        super('WorldScene');
+        
+        super('WorldScene')
+        ;
     }
+
+        init(data) {
+    this.spawnName = data?.spawn;
+}
+
     // Toca o efeito numa posição e se apaga sozinho no final
     playEffect(x, y) {
         const fx = this.add.sprite(x, y - 10, 'explosao')
@@ -55,6 +62,9 @@ export default class WorldScene extends Phaser.Scene {
         this.worldItems = [];
         this.zombies = [];
         this.gameOver = false;
+        this.leaving = false;
+        this.doors = [];
+        this.registry.set('currentScene', 'WorldScene');
 
        // Colunas de cada animação dentro da linha da personagem
 const walks = {
