@@ -101,7 +101,7 @@ export const TALKS = [
     },
     {
         id: 'prateleira', rect: [18, 13, 3, 3.5],
-        lines: ['Uma planta que ainda não morreu.', 'Milagre.']
+        lines: ['Livros de autoajuda.', 'Detesto ler.']
     },
     {
         id: 'estante', rect: [21, 13, 2, 4],
