@@ -17,6 +17,7 @@ export default class Player extends Phaser.GameObjects.Container {
         this.invulnTimer = 0;     // tempo de "imunidade" depois de levar dano
         this.knockbackTimer = 0;  // tempo sendo empurrada
         this.attackCooldown = 0;
+        this.loadState();
 
         this.inventory = new Inventory();
         updateHud({ health: this.health, maxHealth: this.maxHealth });
@@ -38,7 +39,27 @@ export default class Player extends Phaser.GameObjects.Container {
             switchWeapon: Phaser.Input.Keyboard.KeyCodes.Q
             
         });
+        
     }
+
+    // Guarda vida e mochila antes de trocar de cena
+saveState() {
+    playerState.saved = true;
+    playerState.health = this.health;
+    playerState.items = this.inventory.items.map((item) => ({ ...item }));
+    playerState.selected = this.inventory.selected;
+}
+
+// Recupera o que foi guardado (se houver)
+loadState() {
+    if (!playerState.saved) return;
+
+    this.health = playerState.health;
+    this.inventory.items = playerState.items.map((item) => ({ ...item }));
+    this.inventory.selected = playerState.selected;
+    this.inventory.emitChange();
+    updateHud({ health: this.health, maxHealth: this.maxHealth });
+}
 
         buildPlaceholder() {
         this.sprite = this.scene.add.sprite(0, -16, 'personagens', frameOf(MAGNOLIA_ROW, 0));

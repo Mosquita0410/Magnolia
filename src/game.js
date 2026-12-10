@@ -1,14 +1,19 @@
 import Phaser from 'phaser';
-import WorldScene from './scenes/WorldScene.js';
 import HouseScene from './scenes/HouseScene.js';
-
-// Cena que o jogo usa pra pausar, continuar e reiniciar
-const MAIN_SCENE = 'HouseScene';
+import WorldScene from './scenes/WorldScene.js';
+import { resetPlayerState } from './systems/playerState.js';
 
 let game = null;
 
+// Cada cena avisa o nome dela quando começa; aqui a gente lê
+function currentScene() {
+    const key = game.registry.get('currentScene') || 'HouseScene';
+    return game.scene.getScene(key);
+}
+
 export function startGame() {
     if (game) return;
+    resetPlayerState();
 
     game = new Phaser.Game({
         type: Phaser.AUTO,
@@ -22,7 +27,7 @@ export function startGame() {
             default: 'arcade',
             arcade: { debug: true } // desligue no final
         },
-        scene: [HouseScene, WorldScene],
+        scene: [HouseScene, WorldScene], // a primeira é a que começa
         scale: {
             mode: Phaser.Scale.FIT,
             autoCenter: Phaser.Scale.CENTER_BOTH
@@ -38,21 +43,23 @@ export function stopGame() {
 
 export function pauseGame() {
     if (!game) return;
-    const scene = game.scene.getScene(MAIN_SCENE);
-    scene.input.keyboard.enabled = false; // não ouve teclas enquanto pausado
-    game.scene.pause(MAIN_SCENE);
+    const scene = currentScene();
+    scene.input.keyboard.enabled = false;
+    game.scene.pause(scene.sys.settings.key);
 }
 
 export function resumeGame() {
     if (!game) return;
-    const scene = game.scene.getScene(MAIN_SCENE);
-    game.scene.resume(MAIN_SCENE);
+    const scene = currentScene();
+    game.scene.resume(scene.sys.settings.key);
     scene.input.keyboard.enabled = true;
-    // Esquece teclas apertadas durante a pausa (evita ataque fantasma)
     scene.input.keyboard.resetKeys();
 }
 
+// "Tentar de novo": recomeça da casa, com vida e mochila zeradas
 export function restartGame() {
     if (!game) return;
-    game.scene.getScene(MAIN_SCENE).scene.restart();
+    resetPlayerState();
+    game.scene.stop(currentScene().sys.settings.key);
+    game.scene.start('HouseScene');
 }
