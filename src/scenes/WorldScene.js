@@ -314,6 +314,7 @@ for (const [key, cols] of Object.entries(walks)) {
     }
 
     preload() {
+        this.load.image('casas', 'assets/houses/houses.png');
         this.load.image('armas', 'assets/items/MiniGunPack1.png');
         for (const dir of ['down', 'up', 'left', 'right']) {
     this.load.spritesheet(`zombie-${dir}`, `assets/characters/spr_zombie_${dir}.png`, {
