@@ -113,7 +113,9 @@ for (const [key, cols] of Object.entries(walks)) {
         this.addInteractable(400, 700, 120, 160, {
             id: 'espelho',
             lines: ['Eu continuo igual. Só mais cansada.']
+            
         });
+        
 
         // Armas espalhadas pelo mapa (a garrafa perto, o facão longe)
         this.addWorldItem(560, 330, 'garrafa');
