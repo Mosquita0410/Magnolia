@@ -69,7 +69,7 @@ export const TALKS = [
     },
     {
         id: 'tv-quarto', rect: [7.5, 4, 3, 3],
-        lines: ['Só chiado.', 'Pelo menos é companhia.']
+        lines: ['Só chiado.', 'Eu prefiro Calcinha preta...']
     },
     {
         id: 'escrivaninha', rect: [3, 4, 2, 2.5],
@@ -77,11 +77,11 @@ export const TALKS = [
     },
     {
         id: 'guarda-roupa', rect: [3, 6, 2, 4],
-        lines: ['Tudo preto. Combina com meu humor.']
+        lines: ['Tudo bagunçado. Combina com meu humor.']
     },
     {
         id: 'pia', rect: [20, 5, 2.4, 3],
-        lines: ['A água sai meio turva.', 'Deve ser só o encanamento. Deve.']
+        lines: ['A água sai meio marrom.', 'Deve ser só o encanamento. Deve.']
     },
     {
         id: 'vaso', rect: [23, 5, 2, 3],
