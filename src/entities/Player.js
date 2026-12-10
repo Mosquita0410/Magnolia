@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import Inventory from '../systems/Inventory.js';
 import { updateHud } from '../systems/events.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
+import { playerState } from '../systems/playerState.js'
 
 export default class Player extends Phaser.GameObjects.Container {
     constructor(scene, x, y) {
