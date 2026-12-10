@@ -95,6 +95,7 @@ for (const [key, cols] of Object.entries(walks)) {
         // Casa da Magnólia: a base fica em y = 360, onde estava o retângulo antigo
         this.add.image(700, 360, 'casas', 'casa-grande').setOrigin(0.5, 1).setScale(3);
         this.addSolid(700, 270, 216, 180); // a casa inteira bloqueia
+        
 
         // Geladeira
         this.addObstacle(1100, 600, 80, 80, 0x4a4a3a);
