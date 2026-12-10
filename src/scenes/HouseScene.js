@@ -340,3 +340,83 @@ export default class HouseScene extends Phaser.Scene {
             this.add.text(952, 8, [
                 'F2: mostrar / esconder',
                 'VERMELHO: parede',
+                'VERDE: objeto',
+                'AMARELO: porta',
+                'CINZA: propriedade faltando'
+            ].join('\n'), {
+                fontSize: '10px',
+                color: '#ffffff',
+                backgroundColor: '#000000bb',
+                align: 'right',
+                padding: { x: 4, y: 3 }
+            }).setOrigin(1, 0).setScrollFactor(0).setDepth(100)
+        );
+
+        this.debugVisible = true;
+
+        this.input.keyboard.on('keydown-F2', (event) => {
+            event.preventDefault();
+            this.debugVisible = !this.debugVisible;
+            this.debugObjects.forEach((obj) => obj.setVisible(this.debugVisible));
+        });
+    }
+
+    // ---------- Animações da Magnólia ----------
+    createAnimations() {
+        const walks = {
+            'walk-down': [4, 5],
+            'walk-up':   [6, 7],
+            'walk-side': [8, 9]
+        };
+
+        for (const [key, cols] of Object.entries(walks)) {
+            if (this.anims.exists(key)) continue;
+
+            this.anims.create({
+                key,
+                frames: this.anims.generateFrameNumbers('personagens', {
+                    frames: cols.map((col) => frameOf(MAGNOLIA_ROW, col))
+                }),
+                frameRate: 6,
+                repeat: -1
+            });
+        }
+    }
+
+    // ---------- Loop principal ----------
+    update(time, delta) {
+        this.dialog.update(delta);
+
+        this.player.canMove = !this.dialog.active && !this.leaving;
+        this.player.update(delta);
+
+        const door = this.doors.find((d) => this.physics.overlap(this.player, d.zone));
+        const target = this.interactables.find((item) =>
+            this.physics.overlap(this.player, item.zone)
+        );
+
+        // "E" aparece sobre a cabeça quando dá pra interagir
+        const canInteract = !!(door || target) && !this.dialog.active && !this.leaving;
+        this.prompt.setVisible(canInteract);
+        if (canInteract) this.prompt.setPosition(this.player.x, this.player.y - 48);
+
+        // Lê as teclas sempre, pra nenhuma ficar "guardada"
+        const wantsInteract = this.player.justPressedInteract();
+        this.player.justPressedAttack();
+        this.player.justPressedSwitch();
+
+        if (!wantsInteract || this.leaving) return;
+
+        if (this.dialog.active) {
+            this.dialog.interact();
+            return;
+        }
+
+        if (door) {
+            useDoor(this, door);
+            return;
+        }
+
+        if (target) this.dialog.open(target.lines);
+    }
+}
