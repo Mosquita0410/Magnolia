@@ -6,6 +6,8 @@ import WorldItem from '../entities/WorldItem.js';
 import DialogSystem from '../systems/DialogSystem.js';
 import { gameEvents } from '../systems/events.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
+import Door from '../entities/Door.js';
+import { useDoor } from '../systems/travel.js';
 
 const WORLD_WIDTH = 1920;
 const WORLD_HEIGHT = 1080;
