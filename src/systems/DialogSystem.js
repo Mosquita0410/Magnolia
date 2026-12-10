@@ -16,12 +16,25 @@ export default class DialogSystem {
         return this.lines[this.index];
     }
 
-    open(lines) {
-        this.lines = lines;
-        this.index = 0;
-        this.active = true;
-        this.startLine();
-    }
+    open(lines, onClose = null) {
+    this.lines = lines;
+    this.index = 0;
+    this.active = true;
+    this.onClose = onClose;
+    this.startLine();
+}
+
+close() {
+    this.active = false;
+    this.typing = false;
+    this.lines = [];
+    gameEvents.emit('dialog:close');
+
+    // Se alguém pediu pra fazer algo quando a conversa acabar
+    const callback = this.onClose;
+    this.onClose = null;
+    if (callback) callback();
+}
 
     // Começa a digitar a fala atual do zero
     startLine() {
