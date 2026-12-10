@@ -180,6 +180,11 @@ for (const [key, cols] of Object.entries(walks)) {
             this.pickUpItem(item);
             return;
         }
+                const door = this.doors.find((d) => this.physics.overlap(this.player, d.zone));
+        if (door) {
+            useDoor(this, door);
+            return;
+}
 
         const target = this.getNearbyInteractable();
         if (target) this.dialog.open(target.lines);
