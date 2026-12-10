@@ -127,6 +127,7 @@ for (const [key, cols] of Object.entries(walks)) {
 
         this.cameras.main.setBounds(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         this.cameras.main.startFollow(this.player, true, 0.1, 0.1);
+        
 
         this.createToast();
     }
