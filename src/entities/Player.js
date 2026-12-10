@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
 import Inventory from '../systems/Inventory.js';
 import { updateHud } from '../systems/events.js';
+import { playerState } from '../systems/playerState.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
-import { playerState } from '../systems/playerState.js'
 
 export default class Player extends Phaser.GameObjects.Container {
     constructor(scene, x, y) {
@@ -17,10 +17,8 @@ export default class Player extends Phaser.GameObjects.Container {
         this.invulnTimer = 0;     // tempo de "imunidade" depois de levar dano
         this.knockbackTimer = 0;  // tempo sendo empurrada
         this.attackCooldown = 0;
-        this.loadState();
 
         this.inventory = new Inventory();
-        updateHud({ health: this.health, maxHealth: this.maxHealth });
 
         this.buildPlaceholder();
 
@@ -37,63 +35,45 @@ export default class Player extends Phaser.GameObjects.Container {
             interact: Phaser.Input.Keyboard.KeyCodes.E,
             attack: Phaser.Input.Keyboard.KeyCodes.SPACE,
             switchWeapon: Phaser.Input.Keyboard.KeyCodes.Q
-            
         });
-        
+
+        // Por último: se veio de outra cena, recupera vida e mochila
+        this.loadState();
+        updateHud({ health: this.health, maxHealth: this.maxHealth });
     }
 
-    // Guarda vida e mochila antes de trocar de cena
-saveState() {
-    playerState.saved = true;
-    playerState.health = this.health;
-    playerState.items = this.inventory.items.map((item) => ({ ...item }));
-    playerState.selected = this.inventory.selected;
-}
-
-// Recupera o que foi guardado (se houver)
-loadState() {
-    if (!playerState.saved) return;
-
-    this.health = playerState.health;
-    this.inventory.items = playerState.items.map((item) => ({ ...item }));
-    this.inventory.selected = playerState.selected;
-    this.inventory.emitChange();
-    updateHud({ health: this.health, maxHealth: this.maxHealth });
-}
-
-        buildPlaceholder() {
+    buildPlaceholder() {
         this.sprite = this.scene.add.sprite(0, -16, 'personagens', frameOf(MAGNOLIA_ROW, 0));
         this.sprite.setScale(3); // 16px é pequeno pra tela de 960x540, então ampliamos 3x
         this.add(this.sprite);
     }
 
-        // Escolhe animação e espelhamento conforme a direção
-    animate(moving) {
-        const side = this.facing === 'left' || this.facing === 'right';
-        const animKey = side ? 'walk-side' : `walk-${this.facing}`;
-        const idleCol = { down: 0, up: 1, left: 2, right: 2 }[this.facing];
-        const idleFrame = frameOf(MAGNOLIA_ROW, idleCol);
-
-        this.sprite.setFlipX(this.facing === 'left');
-
-        if (moving) {
-            this.sprite.play(animKey, true); // true = não reinicia se já está tocando
-        } else {
-            this.sprite.stop();
-            this.sprite.setFrame(idleFrame);
-        }
+    // ---------- Estado entre cenas ----------
+    // Guarda vida e mochila antes de trocar de cena
+    saveState() {
+        playerState.saved = true;
+        playerState.health = this.health;
+        playerState.items = this.inventory.items.map((item) => ({ ...item }));
+        playerState.selected = this.inventory.selected;
     }
 
-   // A arma em mãos agora vem da mochila
-get weapon() {
-    return this.inventory.currentWeapon;
-}
+    // Recupera o que foi guardado (se houver)
+    loadState() {
+        if (!playerState.saved) return;
 
-justPressedSwitch() {
-    return Phaser.Input.Keyboard.JustDown(this.keys.switchWeapon);
-}
+        this.health = playerState.health;
+        this.inventory.items = playerState.items.map((item) => ({ ...item }));
+        this.inventory.selected = playerState.selected;
+        this.inventory.emitChange();
+    }
 
-    // ---------- Ataque ----------
+    // ---------- Arma ----------
+    // A arma em mãos vem da mochila
+    get weapon() {
+        return this.inventory.currentWeapon;
+    }
+
+    // ---------- Teclas ----------
     justPressedInteract() {
         return Phaser.Input.Keyboard.JustDown(this.keys.interact);
     }
@@ -102,6 +82,11 @@ justPressedSwitch() {
         return Phaser.Input.Keyboard.JustDown(this.keys.attack);
     }
 
+    justPressedSwitch() {
+        return Phaser.Input.Keyboard.JustDown(this.keys.switchWeapon);
+    }
+
+    // ---------- Ataque ----------
     // Tenta atacar. Devolve a área do golpe, ou null se ainda está em cooldown.
     tryAttack() {
         if (this.attackCooldown > 0) return null;
@@ -154,14 +139,26 @@ justPressedSwitch() {
         return true;
     }
 
+    // ---------- Animação ----------
+    // Escolhe animação e espelhamento conforme a direção
+    animate(moving) {
+        const side = this.facing === 'left' || this.facing === 'right';
+        const animKey = side ? 'walk-side' : `walk-${this.facing}`;
+        const idleCol = { down: 0, up: 1, left: 2, right: 2 }[this.facing];
+        const idleFrame = frameOf(MAGNOLIA_ROW, idleCol);
+
+        this.sprite.setFlipX(this.facing === 'left');
+
+        if (moving) {
+            this.sprite.play(animKey, true); // true = não reinicia se já está tocando
+        } else {
+            this.sprite.stop();
+            this.sprite.setFrame(idleFrame);
+        }
+    }
+
     // ---------- Update ----------
     update(delta) {
-
-            if (!this.canMove) {
-        this.body.setVelocity(0, 0);
-        this.animate(false);   // ← NOVA: fica parada durante o diálogo
-        return;
-}
         this.invulnTimer = Math.max(0, this.invulnTimer - delta);
         this.attackCooldown = Math.max(0, this.attackCooldown - delta);
 
@@ -177,6 +174,7 @@ justPressedSwitch() {
 
         if (!this.canMove) {
             this.body.setVelocity(0, 0);
+            this.animate(false);
             return;
         }
 
@@ -195,6 +193,7 @@ justPressedSwitch() {
 
         const velocity = new Phaser.Math.Vector2(dx, dy).normalize().scale(this.speed);
         this.body.setVelocity(velocity.x, velocity.y);
+
         this.animate(dx !== 0 || dy !== 0);
     }
 }
