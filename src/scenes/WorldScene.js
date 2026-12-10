@@ -281,7 +281,7 @@ for (const [key, cols] of Object.entries(walks)) {
     update(time, delta) {
         this.dialog.update(delta);
 
-        const frozen = this.dialog.active || this.gameOver;
+       const frozen = this.dialog.active || this.gameOver || this.leaving;
         this.player.canMove = !frozen;
         this.player.update(delta);
 
