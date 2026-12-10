@@ -11,16 +11,18 @@ export const TILE = 16;
 
 // Onde a Magnólia PODE andar. Tudo fora disso vira parede.
 export const WALKABLE = [
-    [3, 5, 11.5, 4.7],      // quarto
-    [14, 4, 5, 5.7],        // saleta da cortina
-    [18.5, 6, 8.5, 3.7],    // banheiro
+    [3, 5, 11, 4.7],        // quarto
+    [14, 7.9, 5, 1.8],      // faixa de piso embaixo da parede da janela
+    [19, 6, 8, 3.7],        // banheiro
     [14, 9, 4, 10.8],       // corredor
-    [17.5, 12, 3.5, 4],     // tapete ao lado do corredor
     [17.5, 16, 3.5, 3.2],   // piso entre o corredor e a sala
-    [20.8, 14.5, 9, 5.2],   // sala
-    [9, 13, 5, 6.2],        // sala do relógio
-    [1, 14.4, 8.3, 5.3]     // cozinha
+    [21, 14.5, 8.8, 5.2],   // sala
+    [9, 17, 5, 2.2],        // piso embaixo da parede do relógio
+    [1, 14.4, 8, 5.3]       // cozinha
 ];
+
+// As áreas bege ao lado do corredor (janela com cortina, relógio e prateleira)
+// são PAREDES, não chão. Por isso não aparecem na lista acima.
 
 // Móveis: o que está dentro das áreas andáveis, mas é sólido.
 export const FURNITURE = [
@@ -90,8 +92,16 @@ export const TALKS = [
         lines: ['Faz tempo que não uso.', 'Tomo banho de balde, igual gente chique.']
     },
     {
-        id: 'relogio', rect: [10, 14, 2, 3],
+        id: 'relogio', rect: [10, 14.5, 2.5, 3.2],
         lines: ['Parou. Não sei quando.', 'Faz diferença?']
+    },
+    {
+        id: 'janela', rect: [15.5, 5, 3, 3.2],
+        lines: ['O mato cresceu até a cerca.', 'Nem lembro quando foi a última vez que cortei.']
+    },
+    {
+        id: 'prateleira', rect: [18, 13, 3, 3.5],
+        lines: ['Uma planta que ainda não morreu.', 'Milagre.']
     },
     {
         id: 'estante', rect: [21, 13, 2, 4],
