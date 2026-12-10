@@ -10,31 +10,22 @@ export default class DialogSystem {
         this.charCount = 0;  // quantas letras já apareceram
         this.elapsed = 0;    // tempo (ms) desde que a fala começou
         this.typing = false; // ainda está digitando?
+
+        this.onClose = null; // o que fazer quando a conversa acabar (ex.: passar pela porta)
     }
 
     get fullText() {
         return this.lines[this.index];
     }
 
+    // onClose é opcional: uma função que roda quando a última fala for fechada
     open(lines, onClose = null) {
-    this.lines = lines;
-    this.index = 0;
-    this.active = true;
-    this.onClose = onClose;
-    this.startLine();
-}
-
-close() {
-    this.active = false;
-    this.typing = false;
-    this.lines = [];
-    gameEvents.emit('dialog:close');
-
-    // Se alguém pediu pra fazer algo quando a conversa acabar
-    const callback = this.onClose;
-    this.onClose = null;
-    if (callback) callback();
-}
+        this.lines = lines;
+        this.index = 0;
+        this.active = true;
+        this.onClose = onClose;
+        this.startLine();
+    }
 
     // Começa a digitar a fala atual do zero
     startLine() {
@@ -92,6 +83,11 @@ close() {
         this.typing = false;
         this.lines = [];
         gameEvents.emit('dialog:close');
+
+        // Guarda e limpa ANTES de chamar, pra o callback poder abrir outra conversa
+        const callback = this.onClose;
+        this.onClose = null;
+        if (callback) callback();
     }
 
     emitCurrent() {
