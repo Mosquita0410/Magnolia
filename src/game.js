@@ -25,7 +25,7 @@ export function startGame() {
         roundPixels: true,
         physics: {
             default: 'arcade',
-            arcade: { debug: true } // desligue no final
+            arcade: { debug: false }
         },
         scene: [HouseScene, WorldScene], // a primeira é a que começa
         scale: {
