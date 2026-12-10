@@ -85,8 +85,16 @@ for (const [key, cols] of Object.entries(walks)) {
 }
 
 
-        // "Casa"
-        this.addObstacle(700, 300, 160, 120, 0x6b4a32);
+                // Recortes das casas: add(nome, fonte, x, y, largura, altura)
+        const casas = this.textures.get('casas');
+        casas.add('casa-grande', 0, 64, 100, 72, 60);
+        casas.add('casa-pequena', 0, 16, 104, 40, 56);
+        casas.add('casa-grande-lisa', 0, 64, 20, 72, 59);
+        casas.add('casa-pequena-lisa', 0, 16, 24, 40, 55);
+
+        // Casa da Magnólia: a base fica em y = 360, onde estava o retângulo antigo
+        this.add.image(700, 360, 'casas', 'casa-grande').setOrigin(0.5, 1).setScale(3);
+        this.addSolid(700, 270, 216, 180); // a casa inteira bloqueia
 
         // Geladeira
         this.addObstacle(1100, 600, 80, 80, 0x4a4a3a);
