@@ -5,33 +5,26 @@ import Door from '../entities/Door.js';
 import DialogSystem from '../systems/DialogSystem.js';
 import { useDoor } from '../systems/travel.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
+import { TILE, WALKABLE, FURNITURE, TALKS, DOORS, SPAWNS } from '../data/houseLayout.js';
 
 const ZOOM = 2; // cada pixel do desenho da casa vira 2
+const CELL = 4; // precisão da colisão, em pixels do desenho
 
-// Onde a Magnólia nasce se o mapa não tiver o ponto pedido
-// (em pixels do desenho original: corredor do meio)
-const DEFAULT_SPAWN = { x: 255, y: 230 };
-
-// Cores da visão de depuração (tecla F2)
-const DEBUG_COLORS = {
-    wall: 0xff3b3b,   // vermelho: parede (não dá pra passar)
-    talk: 0x3bff6a,   // verde: objeto que dá pra examinar
-    door: 0xffd23b,   // amarelo: porta
-    broken: 0xb0b0b0  // cinza: objeto com propriedade faltando
-};
-
-// Lê uma propriedade personalizada de um objeto do Tiled
-function getProp(obj, name) {
-    const props = obj.properties;
-    if (!props) return undefined;
-    if (Array.isArray(props)) return props.find((p) => p.name === name)?.value;
-    return props[name];
+// [x, y, largura, altura] em tiles  ->  centro e tamanho no mundo do jogo
+function toWorld([x, y, w, h]) {
+    return {
+        x: (x + w / 2) * TILE * ZOOM,
+        y: (y + h / 2) * TILE * ZOOM,
+        width: w * TILE * ZOOM,
+        height: h * TILE * ZOOM
+    };
 }
 
-// "fala 1 | fala 2" vira ['fala 1', 'fala 2']
-function parseLines(text) {
-    if (!text) return null;
-    return String(text).split('|').map((l) => l.trim()).filter(Boolean);
+// O ponto (px, py), em pixels do desenho, está dentro de algum retângulo da lista?
+function inside(list, px, py) {
+    return list.some(([x, y, w, h]) =>
+        px >= x * TILE && px < (x + w) * TILE && py >= y * TILE && py < (y + h) * TILE
+    );
 }
 
 export default class HouseScene extends Phaser.Scene {
@@ -62,29 +55,28 @@ export default class HouseScene extends Phaser.Scene {
         this.obstacles = this.physics.add.staticGroup();
         this.interactables = [];
         this.doors = [];
-        this.debugRects = []; // tudo que o jogo "enxerga", pra desenhar na tecla F2
+        this.solidRects = []; // só pra mostrar no F2
 
-        // O mapa tem que ser criado ANTES da Magnólia, pra ela aparecer por cima
+        // O mapa (só o desenho) tem que ser criado ANTES da Magnólia
         const map = this.buildMap();
+        this.mapTiles = { width: map.width, height: map.height };
         const worldWidth = map.widthInPixels * ZOOM;
         const worldHeight = map.heightInPixels * ZOOM;
         this.physics.world.setBounds(0, 0, worldWidth, worldHeight);
 
-        this.buildCollisions(map);
-        this.loadCollisions(map);
-        this.loadInteractions(map);
-        this.loadDoors(map);
+        this.buildSolids(map.widthInPixels, map.heightInPixels);
+        this.buildTalks();
+        this.buildDoors();
 
-        const spawn = this.findSpawn(map);
-        this.player = new Player(this, spawn.x * ZOOM, spawn.y * ZOOM);
+        const [spawnX, spawnY] = SPAWNS[this.spawnName] || SPAWNS.magnolia;
+        this.player = new Player(this, spawnX * TILE * ZOOM, spawnY * TILE * ZOOM);
         this.physics.add.collider(this.player, this.obstacles);
 
         this.createPrompt();
-        this.createDebugOverlay();
+        this.createDebug();
 
-        const walls = this.debugRects.filter((r) => r.kind === 'wall').length;
         console.log(
-            `[Casa] paredes: ${walls} | objetos: ${this.interactables.length} | portas: ${this.doors.length}`
+            `[Casa] blocos sólidos: ${this.solidRects.length} | objetos: ${this.interactables.length} | portas: ${this.doors.length}`
         );
 
         this.cameras.main.setBackgroundColor('#141414');
@@ -93,7 +85,7 @@ export default class HouseScene extends Phaser.Scene {
         this.cameras.main.fadeIn(400, 0, 0, 0);
     }
 
-    // ---------- Mapa ----------
+    // ---------- Mapa (só o desenho) ----------
     buildMap() {
         const map = this.make.tilemap({ key: 'casa' });
 
@@ -101,204 +93,108 @@ export default class HouseScene extends Phaser.Scene {
         if (!tileset) {
             throw new Error('Não foi possível carregar o tileset casa2 do mapa.');
         }
-        this.tileset = tileset;
 
         for (const layerData of map.layers) {
             const layer = map.createLayer(layerData.name, [tileset], 0, 0);
-            if (!layer) continue;
-
-            layer.setScale(ZOOM);
-
-            // Camada pintada "colisao" (se existir): não é desenhada, só marca paredes
-            if (layerData.name === 'colisao') layer.setVisible(false);
+            if (layer) layer.setScale(ZOOM);
         }
 
         return map;
     }
 
-    // Descobre quais tiles do tileset são 100% transparentes
-    // (o Tiled às vezes enche o mapa com eles; pra nós, isso é "vazio")
-    findBlankTiles() {
-        const blank = new Set();
-
-        try {
-            const image = this.textures.get('tileset-casa2').getSourceImage();
-            const canvas = document.createElement('canvas');
-            canvas.width = image.width;
-            canvas.height = image.height;
-
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
-            ctx.drawImage(image, 0, 0);
-
-            const tw = this.tileset.tileWidth;
-            const th = this.tileset.tileHeight;
-            const cols = Math.floor(image.width / tw);
-            const rows = Math.floor(image.height / th);
-
-            for (let r = 0; r < rows; r++) {
-                for (let c = 0; c < cols; c++) {
-                    const pixels = ctx.getImageData(c * tw, r * th, tw, th).data;
-
-                    let opaque = false;
-                    for (let i = 3; i < pixels.length; i += 4) {
-                        if (pixels[i] > 0) { opaque = true; break; }
-                    }
-
-                    if (!opaque) blank.add(this.tileset.firstgid + r * cols + c);
-                }
-            }
-        } catch (error) {
-            console.warn('[Casa] Não deu pra checar tiles transparentes:', error);
-        }
-
-        return blank;
-    }
-
-    // ---------- Colisões ----------
-    // Cria uma parede invisível. x, y = centro; tudo em pixels do jogo.
+    // ---------- Colisão ----------
+    // Cria uma parede invisível. Tudo em pixels do desenho (x, y = canto de cima).
     addWall(x, y, width, height) {
-        const rect = this.add.rectangle(x, y, width, height, 0x000000, 0);
+        const wx = x * ZOOM;
+        const wy = y * ZOOM;
+        const ww = width * ZOOM;
+        const wh = height * ZOOM;
+
+        const rect = this.add.rectangle(wx + ww / 2, wy + wh / 2, ww, wh, 0x000000, 0);
         this.obstacles.add(rect);
-        this.debugRects.push({ kind: 'wall', x, y, width, height });
+        this.solidRects.push({ x: wx, y: wy, w: ww, h: wh });
     }
 
-    // Percorre o mapa célula por célula e cria paredes onde isSolid(x, y) for verdade.
-    // Células vizinhas na mesma linha viram um bloco só.
-    addSolidBlocks(map, isSolid) {
-        const tw = map.tileWidth * ZOOM;
-        const th = map.tileHeight * ZOOM;
+    // Parede = tudo que NÃO é área andável, mais os móveis.
+    // O mapa é dividido em quadradinhos de 4px; os vizinhos viram blocos maiores.
+    buildSolids(widthPx, heightPx) {
+        const cols = Math.ceil(widthPx / CELL);
+        const rows = Math.ceil(heightPx / CELL);
 
-        for (let y = 0; y < map.height; y++) {
-            let startX = null;
+        const walkable = (cx, cy) => {
+            const px = (cx + 0.5) * CELL;
+            const py = (cy + 0.5) * CELL;
+            return inside(WALKABLE, px, py) && !inside(FURNITURE, px, py);
+        };
 
-            for (let x = 0; x <= map.width; x++) {
-                const solid = x < map.width && isSolid(x, y);
+        const open = new Map(); // blocos que ainda estão crescendo pra baixo
 
-                if (solid && startX === null) startX = x;
+        const close = (block, endRow) => {
+            this.addWall(
+                block.x0 * CELL,
+                block.y0 * CELL,
+                (block.x1 - block.x0) * CELL,
+                (endRow - block.y0) * CELL
+            );
+        };
 
-                if (!solid && startX !== null) {
-                    const width = (x - startX) * tw;
-                    this.addWall(startX * tw + width / 2, y * th + th / 2, width, th);
-                    startX = null;
+        for (let cy = 0; cy <= rows; cy++) {
+            // Trechos sólidos desta linha
+            const runs = [];
+
+            if (cy < rows) {
+                let start = null;
+                for (let cx = 0; cx <= cols; cx++) {
+                    const solid = cx < cols && !walkable(cx, cy);
+
+                    if (solid && start === null) start = cx;
+
+                    if (!solid && start !== null) {
+                        runs.push([start, cx]);
+                        start = null;
+                    }
                 }
             }
-        }
-    }
 
-    buildCollisions(map) {
-        const blank = this.findBlankTiles();
+            const keys = new Set(runs.map(([a, b]) => `${a}-${b}`));
 
-        // Célula vazia = nenhuma camada tem desenho VISÍVEL ali
-        const isVoid = (x, y) => map.layers.every((layer) => {
-            const tile = map.getTileAt(x, y, false, layer.name);
-            return !tile || blank.has(tile.index);
-        });
-
-        // Camada de blocos "colisao" (opcional): o que foi pintado nela é parede
-        const hasPainted = map.layers.some((layer) => layer.name === 'colisao');
-        const isPainted = (x, y) => hasPainted && !!map.getTileAt(x, y, false, 'colisao');
-
-        this.addSolidBlocks(map, (x, y) => isVoid(x, y) || isPainted(x, y));
-    }
-
-    // Camada de objetos "colisoes": cada retângulo desenhado no Tiled vira parede
-    loadCollisions(map) {
-        const layer = map.getObjectLayer('colisoes');
-        if (!layer) {
-            console.warn('[Casa] Sem camada de objetos "colisoes" no mapa.');
-            return;
-        }
-
-        for (const obj of layer.objects) {
-            if (!obj.width || !obj.height) continue; // pontos e linhas não contam
-
-            this.addWall(
-                (obj.x + obj.width / 2) * ZOOM,
-                (obj.y + obj.height / 2) * ZOOM,
-                obj.width * ZOOM,
-                obj.height * ZOOM
-            );
-        }
-    }
-
-    // ---------- Objetos do Tiled ----------
-    // Camada "interacoes": retângulos com a propriedade "lines"
-    loadInteractions(map) {
-        const layer = map.getObjectLayer('interacoes');
-        if (!layer) {
-            console.warn('[Casa] Sem camada de objetos "interacoes" no mapa.');
-            return;
-        }
-
-        for (const obj of layer.objects) {
-            if (!obj.width || !obj.height) continue;
-
-            const x = (obj.x + obj.width / 2) * ZOOM;
-            const y = (obj.y + obj.height / 2) * ZOOM;
-            const width = obj.width * ZOOM;
-            const height = obj.height * ZOOM;
-            const lines = parseLines(getProp(obj, 'lines'));
-
-            if (!lines) {
-                console.warn(`[Casa] Objeto "${obj.name || obj.id}" em "interacoes" não tem a propriedade "lines".`);
-                this.debugRects.push({
-                    kind: 'broken', x, y, width, height,
-                    label: `${obj.name || obj.id}: SEM lines`
-                });
-                continue;
+            // Fecha os blocos que não continuam nesta linha
+            for (const [key, block] of open) {
+                if (!keys.has(key)) {
+                    close(block, cy);
+                    open.delete(key);
+                }
             }
 
+            // Abre os novos
+            for (const [a, b] of runs) {
+                const key = `${a}-${b}`;
+                if (!open.has(key)) open.set(key, { x0: a, x1: b, y0: cy });
+            }
+        }
+    }
+
+    // ---------- Objetos e portas ----------
+    buildTalks() {
+        for (const talk of TALKS) {
+            const w = toWorld(talk.rect);
             this.interactables.push(
-                new Interactable(this, x, y, width, height, { id: obj.name || 'objeto', lines })
+                new Interactable(this, w.x, w.y, w.width, w.height, { id: talk.id, lines: talk.lines })
             );
-            this.debugRects.push({ kind: 'talk', x, y, width, height, label: obj.name || '' });
         }
     }
 
-    // Camada "portas": retângulos com "destino" e "spawn" (e "lines" opcional)
-    loadDoors(map) {
-        const layer = map.getObjectLayer('portas');
-        if (!layer) {
-            console.warn('[Casa] Sem camada de objetos "portas" no mapa.');
-            return;
+    buildDoors() {
+        for (const door of DOORS) {
+            const w = toWorld(door.rect);
+            this.doors.push(
+                new Door(this, w.x, w.y, w.width, w.height, {
+                    destino: door.destino,
+                    spawn: door.spawn,
+                    lines: door.lines
+                })
+            );
         }
-
-        for (const obj of layer.objects) {
-            if (!obj.width || !obj.height) continue;
-
-            const x = (obj.x + obj.width / 2) * ZOOM;
-            const y = (obj.y + obj.height / 2) * ZOOM;
-            const width = obj.width * ZOOM;
-            const height = obj.height * ZOOM;
-            const destino = getProp(obj, 'destino');
-
-            if (!destino) {
-                console.warn(`[Casa] Porta "${obj.name || obj.id}" não tem a propriedade "destino".`);
-                this.debugRects.push({
-                    kind: 'broken', x, y, width, height,
-                    label: `${obj.name || obj.id}: SEM destino`
-                });
-                continue;
-            }
-
-            this.doors.push(new Door(this, x, y, width, height, {
-                destino,
-                spawn: getProp(obj, 'spawn'),
-                lines: parseLines(getProp(obj, 'lines'))
-            }));
-            this.debugRects.push({ kind: 'door', x, y, width, height, label: obj.name || 'porta' });
-        }
-    }
-
-    // Camada "spawns": pontos com nome ("magnolia" = início, "porta" = volta de fora)
-    findSpawn(map) {
-        const layer = map.getObjectLayer('spawns');
-        const point = layer?.objects.find((obj) => obj.name === this.spawnName);
-
-        if (!point) {
-            console.warn(`[Casa] Ponto de spawn "${this.spawnName}" não encontrado. Usando o padrão.`);
-        }
-        return point ? { x: point.x, y: point.y } : DEFAULT_SPAWN;
     }
 
     // ---------- "E" sobre a cabeça quando dá pra interagir ----------
@@ -312,52 +208,102 @@ export default class HouseScene extends Phaser.Scene {
         }).setOrigin(0.5, 1).setDepth(80).setVisible(false);
     }
 
-    // ---------- Visão de depuração (tecla F2) ----------
-    createDebugOverlay() {
-        this.debugObjects = [];
+    // ---------- Depuração ----------
+    // F2: cores (azul = anda, laranja = móvel, vermelho = parede, verde = objeto, amarelo = porta)
+    // F3: grade com as coordenadas em tiles (pra você ajustar o houseLayout.js)
+    createDebug() {
+        const colors = this.add.graphics().setDepth(90);
+        const labels = [];
 
-        for (const r of this.debugRects) {
-            const color = DEBUG_COLORS[r.kind];
+        const fill = (rects, color, alpha) => {
+            colors.fillStyle(color, alpha);
+            for (const rect of rects) {
+                const w = toWorld(rect);
+                colors.fillRect(w.x - w.width / 2, w.y - w.height / 2, w.width, w.height);
+            }
+        };
 
-            this.debugObjects.push(
-                this.add.rectangle(r.x, r.y, r.width, r.height, color, 0.25)
-                    .setStrokeStyle(1, color, 0.9)
-                    .setDepth(90)
+        fill(WALKABLE, 0x3bd1ff, 0.18);
+        fill(FURNITURE, 0xff9a3b, 0.4);
+
+        colors.fillStyle(0xff3b3b, 0.3);
+        for (const s of this.solidRects) colors.fillRect(s.x, s.y, s.w, s.h);
+
+        fill(TALKS.map((t) => t.rect), 0x3bff6a, 0.25);
+        fill(DOORS.map((d) => d.rect), 0xffd23b, 0.3);
+
+        const addLabel = (rect, text) => {
+            const w = toWorld(rect);
+            labels.push(
+                this.add.text(w.x - w.width / 2 + 2, w.y - w.height / 2 + 2, text, {
+                    fontSize: '9px',
+                    color: '#ffffff',
+                    backgroundColor: '#000000aa'
+                }).setDepth(91)
             );
+        };
+        TALKS.forEach((t) => addLabel(t.rect, t.id));
+        DOORS.forEach((d) => addLabel(d.rect, d.id));
 
-            if (r.label) {
-                this.debugObjects.push(
-                    this.add.text(r.x - r.width / 2 + 2, r.y - r.height / 2 + 2, r.label, {
-                        fontSize: '10px',
-                        color: '#ffffff',
+        const legend = this.add.text(952, 8, [
+            'F2: cores   F3: grade',
+            'AZUL: onde anda',
+            'LARANJA: movel',
+            'VERMELHO: parede',
+            'VERDE: objeto',
+            'AMARELO: porta'
+        ].join('\n'), {
+            fontSize: '10px',
+            color: '#ffffff',
+            backgroundColor: '#000000bb',
+            align: 'right',
+            padding: { x: 4, y: 3 }
+        }).setOrigin(1, 0).setScrollFactor(0).setDepth(100);
+
+        // Grade: uma linha por tile, com "x,y" a cada 2 tiles
+        const grid = this.add.graphics().setDepth(92);
+        const step = TILE * ZOOM;
+        const gridObjects = [grid];
+
+        grid.lineStyle(1, 0xffffff, 0.3);
+        for (let x = 0; x <= this.mapTiles.width; x++) {
+            grid.lineBetween(x * step, 0, x * step, this.mapTiles.height * step);
+        }
+        for (let y = 0; y <= this.mapTiles.height; y++) {
+            grid.lineBetween(0, y * step, this.mapTiles.width * step, y * step);
+        }
+        for (let x = 0; x < this.mapTiles.width; x += 2) {
+            for (let y = 0; y < this.mapTiles.height; y += 2) {
+                gridObjects.push(
+                    this.add.text(x * step + 2, y * step + 2, `${x},${y}`, {
+                        fontSize: '8px',
+                        color: '#ffff66',
                         backgroundColor: '#000000aa'
-                    }).setDepth(91)
+                    }).setDepth(93)
                 );
             }
         }
 
-        this.debugObjects.push(
-            this.add.text(952, 8, [
-                'F2: mostrar / esconder',
-                'VERMELHO: parede',
-                'VERDE: objeto',
-                'AMARELO: porta',
-                'CINZA: propriedade faltando'
-            ].join('\n'), {
-                fontSize: '10px',
-                color: '#ffffff',
-                backgroundColor: '#000000bb',
-                align: 'right',
-                padding: { x: 4, y: 3 }
-            }).setOrigin(1, 0).setScrollFactor(0).setDepth(100)
-        );
+        const colorObjects = [colors, legend, ...labels];
+        let showColors = true;
+        let showGrid = false;
 
-        this.debugVisible = true;
+        const apply = () => {
+            colorObjects.forEach((o) => o.setVisible(showColors));
+            gridObjects.forEach((o) => o.setVisible(showGrid));
+        };
+        apply();
 
         this.input.keyboard.on('keydown-F2', (event) => {
             event.preventDefault();
-            this.debugVisible = !this.debugVisible;
-            this.debugObjects.forEach((obj) => obj.setVisible(this.debugVisible));
+            showColors = !showColors;
+            apply();
+        });
+
+        this.input.keyboard.on('keydown-F3', (event) => {
+            event.preventDefault();
+            showGrid = !showGrid;
+            apply();
         });
     }
 
