@@ -2,6 +2,9 @@ import Phaser from 'phaser';
 import HouseScene from './scenes/HouseScene.js';
 import WorldScene from './scenes/WorldScene.js';
 import { resetPlayerState } from './systems/playerState.js';
+import ExteriorScene from './scenes/ExteriorScene.js';
+// ...
+scene: [HouseScene, ExteriorScene],
 
 
 let game = null;
