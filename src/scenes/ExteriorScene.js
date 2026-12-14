@@ -16,9 +16,9 @@ const ZOOM = 2; // cada pixel do desenho do mapa vira 2
 
 // Nome de cada tileset no Tiled -> nome da imagem carregada
 const TILESET_IMAGES = {
-    QuintaleEstrada: 'tx-grass',
-    Arvores: 'tx-plant',
-    Objetos: 'tx-props'
+    QuintaleEstrada: 'tileset-casa2',
+    Arvores: 'tileset-casa2',
+    Objetos: 'tileset-casa2'
 };
 
 // Cores da visão de depuração (F2)
@@ -70,9 +70,7 @@ export default class ExteriorScene extends Phaser.Scene {
         this.load.image('casas', 'assets/houses/houses.png');
 
         this.load.tilemapTiledJSON('exterior', 'assets/maps/exterior.json');
-        this.load.image('tx-grass', 'assets/tilesets/tx-grass.png');
-        this.load.image('tx-plant', 'assets/tilesets/tx-plant.png');
-        this.load.image('tx-props', 'assets/tilesets/tx-props.png');
+        this.load.image('tileset-casa2', 'assets/tilesets/InteriorTilesLITE.png');
     }
 
     create() {
@@ -178,6 +176,8 @@ export default class ExteriorScene extends Phaser.Scene {
     // ---------- Mapa (só o desenho) ----------
     buildMap() {
         const map = this.make.tilemap({ key: 'exterior' });
+
+        console.warn('[Rua] Tilesets externos não estão incluídos; usando o tileset interno.');
 
         const tilesets = [];
         for (const tileset of map.tilesets) {
