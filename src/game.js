@@ -3,6 +3,7 @@ import HouseScene from './scenes/HouseScene.js';
 import WorldScene from './scenes/WorldScene.js';
 import { resetPlayerState } from './systems/playerState.js';
 
+
 let game = null;
 
 // Cada cena avisa o nome dela quando começa; aqui a gente lê
