@@ -45,10 +45,20 @@ export default function App() {
 
     // O Phaser avisa quando a Magnólia cai
     useEffect(() => {
-        const onOver = () => setPage('gameover');
-        gameEvents.on('game:over', onOver);
-        return () => gameEvents.off('game:over', onOver);
-    }, []);
+    const onOver = () => setPage('gameover');
+    const onEnd = () => {
+        stopGame();
+        setInGame(false);
+        setPage('credits');
+    };
+
+    gameEvents.on('game:over', onOver);
+    gameEvents.on('game:end', onEnd);
+    return () => {
+        gameEvents.off('game:over', onOver);
+        gameEvents.off('game:end', onEnd);
+    };
+}, []);
 
     // ESC ou P: pausa e despausa
     useEffect(() => {
