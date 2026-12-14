@@ -69,7 +69,7 @@ export const TALKS = [
     },
     {
         id: 'tv-quarto', rect: [7.5, 4, 3, 3],
-        lines: ['Só chiado.', 'Eu prefiro Calcinha preta...']
+        lines: ['Só chiado.', 'Pelo menos é companhia.']
     },
     {
         id: 'escrivaninha', rect: [3, 4, 2, 2.5],
@@ -77,11 +77,11 @@ export const TALKS = [
     },
     {
         id: 'guarda-roupa', rect: [3, 6, 2, 4],
-        lines: ['Tudo bagunçado. Combina com meu humor.']
+        lines: ['Tudo preto. Combina com meu humor.']
     },
     {
         id: 'pia', rect: [20, 5, 2.4, 3],
-        lines: ['A água sai meio marrom.', 'Deve ser só o encanamento. Deve.']
+        lines: ['A água sai meio turva.', 'Deve ser só o encanamento. Deve.']
     },
     {
         id: 'vaso', rect: [23, 5, 2, 3],
@@ -101,7 +101,7 @@ export const TALKS = [
     },
     {
         id: 'prateleira', rect: [18, 13, 3, 3.5],
-        lines: ['Livros de autoajuda.', 'Detesto ler.']
+        lines: ['Uma planta que ainda não morreu.', 'Milagre.']
     },
     {
         id: 'estante', rect: [21, 13, 2, 4],
@@ -121,7 +121,7 @@ export const TALKS = [
 export const DOORS = [
     {
         id: 'porta-da-frente', rect: [14.5, 17, 3, 2.8],
-        destino: 'WorldScene', spawn: 'casa',
+        destino: 'ExteriorScene', spawn: 'casa',
         lines: [
             'Sem cerveja. Sem cigarro. Isso é um absurdo.',
             'Cinco minutos. Vou e volto.'
