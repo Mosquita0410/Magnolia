@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import HouseScene from './scenes/HouseScene.js';
 import WorldScene from './scenes/WorldScene.js';
 import { resetPlayerState } from './systems/playerState.js';
+import ExteriorScene from './scenes/ExteriorScene.js';
 
 let game = null;
 
@@ -27,7 +28,7 @@ export function startGame() {
             default: 'arcade',
             arcade: { debug: false }
         },
-        scene: [HouseScene, WorldScene], // a primeira é a que começa
+        scene: [HouseScene, ExteriorScene], // a primeira é a que começa
         scale: {
             mode: Phaser.Scale.FIT,
             autoCenter: Phaser.Scale.CENTER_BOTH
