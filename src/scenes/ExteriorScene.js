@@ -49,6 +49,12 @@ export default class ExteriorScene extends Phaser.Scene {
     }
 
     preload() {
+        // Anota os arquivos que não carregaram, pra avisar na tela
+        this.missingFiles = [];
+        const onError = (file) => this.missingFiles.push(file.src);
+        this.load.on('loaderror', onError);
+        this.load.once('complete', () => this.load.off('loaderror', onError));
+
         this.load.spritesheet('personagens', 'assets/characters/personagens.png', {
             frameWidth: 16,
             frameHeight: 16
@@ -113,15 +119,39 @@ export default class ExteriorScene extends Phaser.Scene {
         this.createPrompt();
         this.createToast();
         this.createDebug();
+        this.reportMissingFiles();
 
         console.log(
             `[Rua] sólidos: ${SOLIDS.length + 1} | objetos: ${this.interactables.length} | zumbis: ${this.zombies.length}`
         );
 
-        this.cameras.main.setBackgroundColor('#141414');
+        this.cameras.main.setBackgroundColor('#6e7a22'); // cor de grama (aparece se o mapa falhar)
         this.cameras.main.setBounds(0, 0, worldWidth, worldHeight);
         this.cameras.main.startFollow(this.player, true, 0.1, 0.1);
         this.cameras.main.fadeIn(400, 0, 0, 0);
+    }
+
+    // Mostra na tela (e no Console) os arquivos que não foram encontrados
+    reportMissingFiles() {
+        if (!this.missingFiles || this.missingFiles.length === 0) return;
+
+        console.error('[Rua] Arquivos que não carregaram:', this.missingFiles);
+
+        const names = this.missingFiles.map((src) => src.split('?')[0]);
+
+        this.add.text(480, 270, [
+            'ARQUIVOS NAO ENCONTRADOS:',
+            '',
+            ...names,
+            '',
+            'Confira o nome e a pasta em public/'
+        ].join('\n'), {
+            fontSize: '12px',
+            color: '#ffffff',
+            backgroundColor: '#aa2222',
+            align: 'center',
+            padding: { x: 10, y: 8 }
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(200);
     }
 
     // ---------- Recortes e animações ----------
@@ -192,9 +222,18 @@ export default class ExteriorScene extends Phaser.Scene {
             if (added) tilesets.push(added);
         }
 
+        if (tilesets.length === 0) {
+            console.error('[Rua] Nenhum tileset foi carregado. Confira as imagens em public/assets/tilesets/.');
+        }
+
         for (const layerData of map.layers) {
             const layer = map.createLayer(layerData.name, tilesets, 0, 0);
-            if (layer) layer.setScale(ZOOM);
+
+            if (!layer) {
+                console.error(`[Rua] Não consegui criar a camada "${layerData.name}".`);
+                continue;
+            }
+            layer.setScale(ZOOM);
         }
 
         return map;
