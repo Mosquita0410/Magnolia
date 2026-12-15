@@ -80,7 +80,7 @@ export const TALKS = [
     },
     {
         id: 'urna', rect: pad([14.3, 20.8, 1.4, 2]),
-        lines: ['Vaso de barro com terra seca.', 'A Dona Cida regava a rua inteira.']
+        lines: ['Vaso de barro com terra seca.', 'Uma senhora esquisita regava a rua inteira.', '']
     },
     {
         id: 'poco', rect: pad([52.2, 35.5, 3.4, 2.9]),
