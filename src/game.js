@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import HouseScene from './scenes/HouseScene.js';
-import WorldScene from './scenes/WorldScene.js';
+import ExteriorScene from './scenes/ExteriorScene.js';
 import { resetPlayerState } from './systems/playerState.js';
 
 let game = null;
@@ -25,9 +25,9 @@ export function startGame() {
         roundPixels: true,
         physics: {
             default: 'arcade',
-            arcade: { debug: false }
+            arcade: { debug: false } // true mostra as caixas de colisão do Phaser
         },
-        scene: [HouseScene, WorldScene], // a primeira é a que começa
+        scene: [HouseScene, ExteriorScene], // a primeira é a que começa
         scale: {
             mode: Phaser.Scale.FIT,
             autoCenter: Phaser.Scale.CENTER_BOTH
