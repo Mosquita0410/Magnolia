@@ -31,8 +31,8 @@
     background: #3a2e22;
     border: 0.4cqw solid #1a1410;
     box-shadow:
-        inset 0 0 0 0.25cqw #6b5640,
-        0.25cqw 0.25cqw 0 #1a1410;
+        inset 0 0 0 0.25cqw #6b5640,   /* bisel claro por dentro */
+        0.25cqw 0.25cqw 0 #1a1410;     /* sombra dura por fora */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -46,6 +46,22 @@
         0.25cqw 0.25cqw 0 #1a1410;
 }
 
+/* Área do desenho: ocupa o meio do espaço e centraliza o ícone */
+.hud-slot-art {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hud-slot-icon {
+    background-repeat: no-repeat;
+    image-rendering: pixelated; /* pixel art sem borrar */
+    filter: drop-shadow(0.15cqw 0.15cqw 0 #1a1410);
+}
+
+/* Só usado se uma arma ainda não tiver ícone */
 .hud-slot-name {
     font-size: 0.6cqw;
 }
