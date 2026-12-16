@@ -209,7 +209,7 @@ export default class HouseScene extends Phaser.Scene {
     }
 
     // ---------- Depuração ----------
-    // F2: cores (azul = anda, laranja = móvel, vermelho = parede, verde = objeto, amarelo = porta)
+    // F2: áreas de depuração transparentes
     // F3: grade com as coordenadas em tiles (pra você ajustar o houseLayout.js)
     createDebug() {
         const colors = this.add.graphics().setDepth(90);
@@ -223,14 +223,14 @@ export default class HouseScene extends Phaser.Scene {
             }
         };
 
-        fill(WALKABLE, 0x3bd1ff, 0.18);
-        fill(FURNITURE, 0xff9a3b, 0.4);
+        fill(WALKABLE, 0x3bd1ff, 0);
+        fill(FURNITURE, 0xff9a3b, 0);
 
-        colors.fillStyle(0xff3b3b, 0.3);
+        colors.fillStyle(0xff3b3b, 0);
         for (const s of this.solidRects) colors.fillRect(s.x, s.y, s.w, s.h);
 
-        fill(TALKS.map((t) => t.rect), 0x3bff6a, 0.25);
-        fill(DOORS.map((d) => d.rect), 0xffd23b, 0.3);
+        fill(TALKS.map((t) => t.rect), 0x3bff6a, 0);
+        fill(DOORS.map((d) => d.rect), 0xffd23b, 0);
 
         const addLabel = (rect, text) => {
             const w = toWorld(rect);
@@ -246,12 +246,8 @@ export default class HouseScene extends Phaser.Scene {
         DOORS.forEach((d) => addLabel(d.rect, d.id));
 
         const legend = this.add.text(952, 8, [
-            'F2: cores   F3: grade',
-            'AZUL: onde anda',
-            'LARANJA: movel',
-            'VERMELHO: parede',
-            'VERDE: objeto',
-            'AMARELO: porta'
+            'F2: areas transparentes',
+            'F3: grade'
         ].join('\n'), {
             fontSize: '10px',
             color: '#ffffff',

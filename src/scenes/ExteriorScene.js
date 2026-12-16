@@ -462,14 +462,14 @@ export default class ExteriorScene extends Phaser.Scene {
     }
 
     // ---------- Depuração ----------
-    // F2: cores | F3: grade com as coordenadas em tiles
+    // F2: áreas de depuração transparentes | F3: grade com as coordenadas em tiles
     createDebug() {
         const colors = this.add.graphics().setDepth(90);
         const labels = [];
 
         for (const r of this.debugRects) {
             const w = toWorld(r.rect);
-            colors.fillStyle(DEBUG_COLORS[r.kind], r.kind === 'wall' ? 0.3 : 0.25);
+            colors.fillStyle(DEBUG_COLORS[r.kind], 0);
             colors.fillRect(w.x - w.width / 2, w.y - w.height / 2, w.width, w.height);
 
             if (r.label) {
@@ -484,11 +484,8 @@ export default class ExteriorScene extends Phaser.Scene {
         }
 
         const legend = this.add.text(952, 8, [
-            'F2: cores   F3: grade',
-            'VERMELHO: solido',
-            'VERDE: objeto',
-            'AMARELO: porta',
-            'AZUL: saida da demo'
+            'F2: areas transparentes',
+            'F3: grade'
         ].join('\n'), {
             fontSize: '10px',
             color: '#ffffff',
