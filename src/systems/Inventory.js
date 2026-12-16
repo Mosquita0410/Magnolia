@@ -65,7 +65,8 @@ export default class Inventory {
 
     emitChange() {
         updateHud({
-            slots: this.items.map(item => ({
+            slots: this.items.map((item) => ({
+                key: item.key, // usado pra escolher o ícone
                 name: WEAPONS[item.key].name,
                 durability: item.durability,
                 max: WEAPONS[item.key].durability
