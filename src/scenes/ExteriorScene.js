@@ -74,6 +74,7 @@ export default class ExteriorScene extends Phaser.Scene {
 
         this.load.image('armas', 'assets/items/MiniGunPack1.png');
         this.load.image('casas', 'assets/houses/houses.png');
+        this.load.image('garrafa', 'assets/items/garrafa.png');
 
         this.load.tilemapTiledJSON('exterior', 'assets/maps/exterior.json');
         this.load.image('tx-grass', 'assets/tilesets/tx-grass.png');
