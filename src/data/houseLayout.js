@@ -57,6 +57,7 @@ export const TALKS = [
             'A geladeira está vazia.',
             'Nem uma latinha esquecida. Que maravilha.',
             'Tá bom, vou ter que sair de casa. Que ódio.'
+            
         ]
     },
     {
