@@ -179,7 +179,7 @@ export default class HouseScene extends Phaser.Scene {
         for (const talk of TALKS) {
             const w = toWorld(talk.rect);
             this.interactables.push(
-                new Interactable(this, w.x, w.y, w.width, w.height, { id: talk.id, lines: talk.lines })
+                new Interactable(this, w.x, w.y, w.width, w.height, { id: talk.id })
             );
         }
     }
@@ -213,7 +213,6 @@ export default class HouseScene extends Phaser.Scene {
     // F3: grade com as coordenadas em tiles (pra você ajustar o houseLayout.js)
     createDebug() {
         const colors = this.add.graphics().setDepth(90);
-        const labels = [];
 
         const fill = (rects, color, alpha) => {
             colors.fillStyle(color, alpha);
@@ -231,19 +230,6 @@ export default class HouseScene extends Phaser.Scene {
 
         fill(TALKS.map((t) => t.rect), 0x3bff6a, 0);
         fill(DOORS.map((d) => d.rect), 0xffd23b, 0);
-
-        const addLabel = (rect, text) => {
-            const w = toWorld(rect);
-            labels.push(
-                this.add.text(w.x - w.width / 2 + 2, w.y - w.height / 2 + 2, text, {
-                    fontSize: '9px',
-                    color: '#ffffff',
-                    backgroundColor: '#000000aa'
-                }).setDepth(91)
-            );
-        };
-        TALKS.forEach((t) => addLabel(t.rect, t.id));
-        DOORS.forEach((d) => addLabel(d.rect, d.id));
 
         const legend = this.add.text(952, 8, [
             'F2: areas transparentes',
@@ -280,7 +266,7 @@ export default class HouseScene extends Phaser.Scene {
             }
         }
 
-        const colorObjects = [colors, legend, ...labels];
+        const colorObjects = [colors, legend];
         let showColors = true;
         let showGrid = false;
 
@@ -334,7 +320,7 @@ export default class HouseScene extends Phaser.Scene {
 
         const door = this.doors.find((d) => this.physics.overlap(this.player, d.zone));
         const target = this.interactables.find((item) =>
-            this.physics.overlap(this.player, item.zone)
+            item.lines?.length && this.physics.overlap(this.player, item.zone)
         );
 
         // "E" aparece sobre a cabeça quando dá pra interagir

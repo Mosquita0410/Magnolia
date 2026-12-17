@@ -58,34 +58,13 @@ export const HOUSE = {
 
 // ---------- Objetos que ela pode examinar (tecla E) ----------
 export const TALKS = [
-    {
-        id: 'cruz', rect: pad([43.2, 5.9, 1.4, 2.5]),
-        lines: ['Uma cruz de pedra no meio da rua.', 'Antes era a praça. Agora é isso.', 'Deve ter sido algum fanático religioso que morreu.']
-    },
-    {
-        id: 'lapide-grande', rect: pad([51.3, 16.6, 1.6, 3.8]),
-        lines: ['O nome gastou. Ou alguém raspou.', 'Deus têm seus preferidos. E eu não sou um deles.', 'Não sei quem era.']
-    },
-    {
-        id: 'lapide-pequena', rect: pad([49.1, 18, 1.8, 2.4]),
-        lines: ['Terra ainda mole.', 'Faz pouco tempo.', 'Não sei quem era.']
-    },
-    {
-        id: 'lapide-esquerda', rect: pad([8.1, 21, 1.9, 2.4]),
-        lines: ['Conheço esse nome.', 'Do mercadinho. Ele me fiava cerveja.', 'Ótimo. Agora quem vai fiar?', 'Só queria que ele tivesse me dado mais cerveja.']
-    },
-    {
-        id: 'banco', rect: pad([32.25, 0.2, 3.5, 2.6]),
-        lines: ['Banco da praça.', 'Os velhos sentavam aqui pra falar mal de mim.', 'Ainda bem que não estão mais aqui.']
-    },
-    {
-        id: 'urna', rect: pad([14.3, 20.8, 1.4, 2]),
-        lines: ['Vaso de barro com terra seca.', 'Uma senhora esquisita regava a rua inteira.', 'Acredito que morreu fazendo isso.', 'Velha drogada.']
-    },
-    {
-        id: 'poco', rect: pad([52.2, 35.5, 3.4, 2.9]),
-        lines: ['O poço, ou o que sobrou dele.', 'Nem água tem mais. Só lama.', 'Acho que a água acabou quando o povoado foi abandonado.', 'Ou talvez tenha secado antes disso.']
-    }
+    { id: 'cruz', rect: pad([43.2, 5.9, 1.4, 2.5]) },
+    { id: 'lapide-grande', rect: pad([51.3, 16.6, 1.6, 3.8]) },
+    { id: 'lapide-pequena', rect: pad([49.1, 18, 1.8, 2.4]) },
+    { id: 'lapide-esquerda', rect: pad([8.1, 21, 1.9, 2.4]) },
+    { id: 'banco', rect: pad([32.25, 0.2, 3.5, 2.6]) },
+    { id: 'urna', rect: pad([14.3, 20.8, 1.4, 2]) },
+    { id: 'poco', rect: pad([52.2, 35.5, 3.4, 2.9]) }
 ];
 
 // ---------- Armas espalhadas pelo chão: [x, y, 'tipo'] ----------
