@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { gameEvents } from '../systems/events.js';
+import { pressTouch, isTouchDevice } from '../systems/touchInput.js';
 import './DialogBox.css';
 
 export default function DialogBox() {
@@ -24,8 +25,15 @@ export default function DialogBox() {
     const typed = line.visibleText;
     const remaining = line.fullText.slice(typed.length);
 
+    // No celular, tocar na caixa avança a fala (igual apertar E)
+    const key = isTouchDevice() ? 'TOQUE' : 'E';
+
     return (
-        <div className="dialog-box">
+        <div
+            className="dialog-box"
+            style={{ pointerEvents: 'auto', cursor: 'pointer' }}
+            onPointerDown={() => pressTouch('interact')}
+        >
             <p className="dialog-text">
                 {typed}
                 {/* Texto invisível que "reserva" o espaço: a caixa não fica
@@ -35,10 +43,8 @@ export default function DialogBox() {
 
             {/* A dica só aparece quando a fala terminou de digitar */}
             <span className="dialog-hint">
-                {line.isTyping ? '\u00A0' : line.isLast ? '[E] fechar' : '[E] ▼'}
+                {line.isTyping ? '\u00A0' : line.isLast ? `[${key}] fechar` : `[${key}] ▼`}
             </span>
         </div>
     );
-    
 }
-

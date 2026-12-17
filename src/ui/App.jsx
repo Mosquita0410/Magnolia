@@ -3,6 +3,7 @@ import { gameEvents } from '../systems/events.js';
 import { startGame, stopGame, pauseGame, resumeGame, restartGame } from '../game.js';
 import Hud from './Hud.jsx';
 import DialogBox from './DialogBox.jsx';
+import TouchControls from './TouchControls.jsx';
 import { TitleScreen, PauseMenu, GameOver } from './Screens.jsx';
 import SettingsScreen from './SettingsScreen.jsx';
 import CreditsScreen from './CreditsScreen.jsx';
@@ -43,22 +44,22 @@ export default function App() {
         setPage('title');
     }
 
-    // O Phaser avisa quando a Magnólia cai
+    // O Phaser avisa quando a Magnólia cai e quando a demo termina
     useEffect(() => {
-    const onOver = () => setPage('gameover');
-    const onEnd = () => {
-        stopGame();
-        setInGame(false);
-        setPage('credits');
-    };
+        const onOver = () => setPage('gameover');
+        const onEnd = () => {
+            stopGame();
+            setInGame(false);
+            setPage('credits');
+        };
 
-    gameEvents.on('game:over', onOver);
-    gameEvents.on('game:end', onEnd);
-    return () => {
-        gameEvents.off('game:over', onOver);
-        gameEvents.off('game:end', onEnd);
-    };
-}, []);
+        gameEvents.on('game:over', onOver);
+        gameEvents.on('game:end', onEnd);
+        return () => {
+            gameEvents.off('game:over', onOver);
+            gameEvents.off('game:end', onEnd);
+        };
+    }, []);
 
     // ESC ou P: pausa e despausa
     useEffect(() => {
@@ -83,6 +84,9 @@ export default function App() {
                     <DialogBox />
                 </>
             )}
+
+            {/* Controles de toque: só enquanto está jogando (sem menu na frente) */}
+            {inGame && page === null && <TouchControls onPause={pause} />}
 
             {page === 'title' && (
                 <TitleScreen
