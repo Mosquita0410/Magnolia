@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
+    <!-- Celular: sem zoom por pinça, usa a tela toda (inclusive atrás do notch) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#141414" />
     <title>Magnólia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +15,12 @@
             height: 100%;
             background: #141414;
             overflow: hidden;
+            overscroll-behavior: none;            /* não "puxa pra atualizar" no celular */
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;          /* sem menu ao segurar o dedo */
         }
 
         /* A moldura: sempre 16:9, centralizada, no maior tamanho que couber */
@@ -26,6 +35,7 @@
         }
 
         #game { position: absolute; inset: 0; }
+        #game canvas { touch-action: none; }
 
         #root {
             position: absolute;
@@ -34,11 +44,15 @@
         }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false">
     <div id="frame">
         <div id="game"></div>
         <div id="root"></div>
     </div>
+
+    <!-- Os controles de toque ficam aqui, fora da moldura (pra caberem também com o celular em pé) -->
+    <div id="touch"></div>
+
     <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
