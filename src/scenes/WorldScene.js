@@ -8,6 +8,7 @@ import { gameEvents } from '../systems/events.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
 import Door from '../entities/Door.js';
 import { useDoor } from '../systems/travel.js';
+import { assetUrl } from '../assetUrl.js';
 
 const WORLD_WIDTH = 1920;
 const WORLD_HEIGHT = 1080;
@@ -329,20 +330,20 @@ for (const [key, cols] of Object.entries(walks)) {
     }
 
     preload() {
-        this.load.image('casas', 'assets/houses/houses.png');
-        this.load.image('armas', 'assets/items/MiniGunPack1.png');
+        this.load.image('casas', assetUrl('assets/houses/houses.png'));
+        this.load.image('armas', assetUrl('assets/items/MiniGunPack1.png'));
         for (const dir of ['down', 'up', 'left', 'right']) {
-    this.load.spritesheet(`zombie-${dir}`, `assets/characters/spr_zombie_${dir}.png`, {
+    this.load.spritesheet(`zombie-${dir}`, assetUrl(`assets/characters/spr_zombie_${dir}.png`), {
         frameWidth: 14,
         frameHeight: 21
     });
 }
-    this.load.spritesheet('personagens', 'assets/characters/personagens.png', {
+    this.load.spritesheet('personagens', assetUrl('assets/characters/personagens.png'), {
         frameWidth: 16,
         frameHeight: 16
     });
 
-    this.load.spritesheet('explosao', 'assets/effects/explosao.png', {
+    this.load.spritesheet('explosao', assetUrl('assets/effects/explosao.png'), {
     frameWidth: 48,
     frameHeight: 48
 });

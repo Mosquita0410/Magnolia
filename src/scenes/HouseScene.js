@@ -6,6 +6,7 @@ import DialogSystem from '../systems/DialogSystem.js';
 import { useDoor } from '../systems/travel.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
 import { TILE, WALKABLE, FURNITURE, TALKS, DOORS, SPAWNS } from '../data/houseLayout.js';
+import { assetUrl } from '../assetUrl.js';
 
 const ZOOM = 2; // cada pixel do desenho da casa vira 2
 const CELL = 4; // precisão da colisão, em pixels do desenho
@@ -37,13 +38,13 @@ export default class HouseScene extends Phaser.Scene {
     }
 
     preload() {
-        this.load.spritesheet('personagens', 'assets/characters/personagens.png', {
+        this.load.spritesheet('personagens', assetUrl('assets/characters/personagens.png'), {
             frameWidth: 16,
             frameHeight: 16
         });
 
-        this.load.image('tileset-casa2', 'assets/tilesets/InteriorTilesLITE.png');
-        this.load.tilemapTiledJSON('casa', 'assets/maps/casa.json');
+        this.load.image('tileset-casa2', assetUrl('assets/tilesets/InteriorTilesLITE.png'));
+        this.load.tilemapTiledJSON('casa', assetUrl('assets/maps/casa.json'));
     }
 
     create() {

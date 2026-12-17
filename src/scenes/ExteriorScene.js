@@ -8,6 +8,7 @@ import DialogSystem from '../systems/DialogSystem.js';
 import { gameEvents } from '../systems/events.js';
 import { useDoor } from '../systems/travel.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
+import { assetUrl } from '../assetUrl.js';
 import {
     TILE, SOLIDS, HOUSE, TALKS, ITEMS, ZOMBIES, EXIT, SPAWNS
 } from '../data/exteriorLayout.js';
@@ -55,31 +56,31 @@ export default class ExteriorScene extends Phaser.Scene {
         this.load.on('loaderror', onError);
         this.load.once('complete', () => this.load.off('loaderror', onError));
 
-        this.load.spritesheet('personagens', 'assets/characters/personagens.png', {
+        this.load.spritesheet('personagens', assetUrl('assets/characters/personagens.png'), {
             frameWidth: 16,
             frameHeight: 16
         });
 
         for (const dir of ['down', 'up', 'left', 'right']) {
-            this.load.spritesheet(`zombie-${dir}`, `assets/characters/spr_zombie_${dir}.png`, {
+            this.load.spritesheet(`zombie-${dir}`, assetUrl(`assets/characters/spr_zombie_${dir}.png`), {
                 frameWidth: 14,
                 frameHeight: 21
             });
         }
 
-        this.load.spritesheet('explosao', 'assets/effects/explosao.png', {
+        this.load.spritesheet('explosao', assetUrl('assets/effects/explosao.png'), {
             frameWidth: 48,
             frameHeight: 48
         });
 
-        this.load.image('armas', 'assets/items/MiniGunPack1.png');
-        this.load.image('casas', 'assets/houses/houses.png');
-        this.load.image('garrafa', 'assets/items/garrafa.png');
+        this.load.image('armas', assetUrl('assets/items/MiniGunPack1.png'));
+        this.load.image('casas', assetUrl('assets/houses/houses.png'));
+        this.load.image('garrafa', assetUrl('assets/items/garrafa.png'));
 
-        this.load.tilemapTiledJSON('exterior', 'assets/maps/exterior.json');
-        this.load.image('tx-grass', 'assets/tilesets/tx-grass.png');
-        this.load.image('tx-plant', 'assets/tilesets/tx-plant.png');
-        this.load.image('tx-props', 'assets/tilesets/tx-props.png');
+        this.load.tilemapTiledJSON('exterior', assetUrl('assets/maps/exterior.json'));
+        this.load.image('tx-grass', assetUrl('assets/tilesets/tx-grass.png'));
+        this.load.image('tx-plant', assetUrl('assets/tilesets/tx-plant.png'));
+        this.load.image('tx-props', assetUrl('assets/tilesets/tx-props.png'));
     }
 
     create() {

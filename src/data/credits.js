@@ -1,3 +1,5 @@
+import { assetUrl } from '../assetUrl.js';
+
 // Edite aqui. A tela de créditos lê tudo deste arquivo.
 export const TEAM = [
     {
@@ -5,7 +7,7 @@ export const TEAM = [
         people: [{
             name: 'Mosquita',
             handle: '@papa_mosquita',
-            photo: 'assets/ui/mosquita.jpg'
+            photo: assetUrl('assets/ui/mosquita.jpg')
         }]
     },
     { role: 'Programação', people: [{ name: 'Mosquita' }, { name: 'Melyssa' }] },
