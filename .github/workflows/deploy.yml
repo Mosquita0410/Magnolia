@@ -34,6 +34,11 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Verify required assets
+        run: |
+          test -f dist/index.html
+          test -f dist/assets/characters/personagens.png
+          test -f dist/assets/maps/casa.json
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
