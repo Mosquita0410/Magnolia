@@ -65,11 +65,11 @@ export const TALKS = [
     },
     {
         id: 'cama', rect: [5, 4, 2, 5],
-        lines: ['Desfeita desde sempre.']
+        lines: ['Bagunçada desde sempre.']
     },
     {
         id: 'tv-quarto', rect: [7.5, 4, 3, 3],
-        lines: ['Só chiado.', 'Pelo menos é companhia.']
+        lines: ['Só chiado.', 'Eu prefiro escutar Calcinha Preta.']
     },
     {
         id: 'escrivaninha', rect: [3, 4, 2, 2.5],
