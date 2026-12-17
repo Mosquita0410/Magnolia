@@ -1,0 +1,130 @@
+/* Camada fixa na tela inteira (fora da moldura do jogo, pra funcionar também em pé) */
+.touch-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none; /* só os controles recebem o toque */
+    font-family: 'Press Start 2P', monospace;
+    color: #f2e6d0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
+}
+
+/* ---------- D-pad ---------- */
+.touch-dpad {
+    position: absolute;
+    left: calc(env(safe-area-inset-left, 0px) + 3vmin);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 3vmin);
+    width: clamp(110px, 30vmin, 200px);
+    height: clamp(110px, 30vmin, 200px);
+    pointer-events: auto;
+    touch-action: none;
+    filter: drop-shadow(0.5vmin 0.5vmin 0 rgba(26, 20, 16, 0.8));
+}
+
+.touch-dpad svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0.88;
+}
+
+/* ---------- Botões de ação ---------- */
+.touch-actions {
+    --btn: clamp(58px, 15vmin, 96px);
+
+    position: absolute;
+    right: calc(env(safe-area-inset-right, 0px) + 3vmin);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 3vmin);
+    display: grid;
+    grid-template-columns: repeat(2, var(--btn));
+    grid-template-rows: repeat(2, var(--btn));
+    gap: 2vmin;
+    pointer-events: none;
+}
+
+.touch-btn {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6vmin;
+    pointer-events: auto;
+    touch-action: none;
+    background: #3a2e22;
+    border: 0.7vmin solid #1a1410;
+    box-shadow:
+        inset 0 0 0 0.4vmin #6b5640,
+        0.5vmin 0.5vmin 0 #1a1410;
+    opacity: 0.9;
+    cursor: pointer;
+}
+
+.touch-btn[data-name='attack']       { grid-column: 2; grid-row: 2; }
+.touch-btn[data-name='interact']     { grid-column: 1; grid-row: 2; }
+.touch-btn[data-name='switchWeapon'] { grid-column: 2; grid-row: 1; }
+
+.touch-btn-key {
+    font-size: clamp(14px, 4vmin, 24px);
+    color: #e8c99b;
+    text-shadow: 0.3vmin 0.3vmin 0 #1a1410;
+}
+
+.touch-btn-cap {
+    font-size: clamp(5px, 1.5vmin, 9px);
+    color: #a8977c;
+}
+
+.touch-btn-down {
+    background: #4a3b2a;
+    transform: translate(0.4vmin, 0.4vmin);
+    box-shadow:
+        inset 0 0 0 0.4vmin #c8a15f,
+        0 0 0 #1a1410;
+}
+
+/* ---------- Pausa ---------- */
+.touch-pause {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 2vmin);
+    right: calc(env(safe-area-inset-right, 0px) + 2vmin);
+    width: clamp(40px, 9vmin, 60px);
+    height: clamp(40px, 9vmin, 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    pointer-events: auto;
+    touch-action: none;
+    background: #3a2e22;
+    border: 0.6vmin solid #1a1410;
+    box-shadow:
+        inset 0 0 0 0.3vmin #6b5640,
+        0.4vmin 0.4vmin 0 #1a1410;
+    font-size: clamp(10px, 2.6vmin, 16px);
+    color: #e8c99b;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+/* ---------- Aviso pra girar o aparelho (só aparece em pé) ---------- */
+.touch-rotate {
+    display: none;
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 2vmin);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 1vmin 2vmin;
+    background: rgba(26, 20, 16, 0.85);
+    font-size: clamp(6px, 1.8vmin, 10px);
+    color: #c8a15f;
+    white-space: nowrap;
+}
+
+@media (orientation: portrait) {
+    .touch-rotate { display: block; }
+}
