@@ -81,7 +81,7 @@ export default function CreditsScreen({ onBack }) {
                 </div>
             </div>
 
-            <p className="screen-hint">ESC: VOLTAR</p>
+            <p className="screen-hint" onClick={onBack} style={{ cursor: 'pointer' }}>TOQUE OU ESC: VOLTAR</p>
         </div>
     );
 }
