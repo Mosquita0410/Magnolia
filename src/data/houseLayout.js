@@ -61,7 +61,7 @@ export const TALKS = [
     },
     {
         id: 'fogao', rect: [3, 14, 2, 3],
-        lines: ['Nem lembro da última vez que cozinhei algo que não fosse miojo.']
+        lines: ['Nem lembro da última vez que cozinhei algo que não fosse miojo.','Acho que ontem comi macarrão com salsicha.','Hoje vou cozinhar algo diferente... Vou cozinhar miojo com ovo.']
     },
     {
         id: 'cama', rect: [5, 4, 2, 5],
@@ -69,19 +69,19 @@ export const TALKS = [
     },
     {
         id: 'tv-quarto', rect: [7.5, 4, 3, 3],
-        lines: ['Só chiado.', 'Eu prefiro escutar Calcinha Preta.']
+        lines: ['Só chiado.', 'Eu prefiro escutar Calcinha Preta.','Amor, eu sempre estive sozinhaaaaaa...♫']
     },
     {
         id: 'escrivaninha', rect: [3, 4, 2, 2.5],
-        lines: ['Contas. Contas. Mais contas.', 'Deve ter alguma coisa boa aqui no meio. Não tem.']
+        lines: ['Contas. Contas. Mais contas.', 'Deve ter alguma coisa boa aqui no meio. Não tem.','Acgo que Deus colocou esse apocalipse pra eu não pagar minha fatura da Nubank.','Eles são piores que agiotas...']
     },
     {
         id: 'guarda-roupa', rect: [3, 6, 2, 4],
-        lines: ['Tudo preto. Combina com meu humor.']
+        lines: ['Roupas de piriguete. Combina comigo.']
     },
     {
         id: 'pia', rect: [20, 5, 2.4, 3],
-        lines: ['A água sai meio marrom.', 'Deve ser só o encanamento. Deve.', '']
+        lines: ['A água sai meio marrom.', 'Deve ser só o encanamento. Deve.', 'Ou deve ter um corpo morto na caixa d\'água.']
     },
     {
         id: 'vaso', rect: [23, 5, 2, 3],
