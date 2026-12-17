@@ -101,7 +101,7 @@ export const TALKS = [
     },
     {
         id: 'prateleira', rect: [18, 13, 3, 3.5],
-        lines: ['Uma planta que ainda não morreu.', 'Milagre.']
+        lines: ['LIvros ruins auto ajuda.','Pai Rico, Pai Pobre. Augusto Cury. Pablo Maçal. A sutil arte de ligar o f*da-se. Os Segredis da mente milionária.', 'Livros ruins pra quem esta desesperado e na merda.', 'Minha mãe que comprou, acredito que ela sequer leu algum.', 'Era apenas para se convencer que estava fazendo algo de bom para ela, pelo menos uma única vez da sua vida miserável, mas não funcionou.', 'Eu não sinto sua falta, não sinto falta de nada, não sinto falta de ninguém.']
     },
     {
         id: 'estante', rect: [21, 13, 2, 4],
