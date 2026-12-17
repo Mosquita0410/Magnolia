@@ -81,7 +81,7 @@ export const TALKS = [
     },
     {
         id: 'pia', rect: [20, 5, 2.4, 3],
-        lines: ['A água sai meio turva.', 'Deve ser só o encanamento. Deve.']
+        lines: ['A água sai meio marrom.', 'Deve ser só o encanamento. Deve.']
     },
     {
         id: 'vaso', rect: [23, 5, 2, 3],
@@ -89,7 +89,7 @@ export const TALKS = [
     },
     {
         id: 'banheira', rect: [23.9, 6, 3.1, 4],
-        lines: ['Faz tempo que não uso.', 'Tomo banho de balde, igual gente chique.']
+        lines: ['Faz tempo que não uso.', 'Tomo banho de balde, igual o povo do jacintinho.']
     },
     {
         id: 'relogio', rect: [10, 14.5, 2.5, 3.2],
