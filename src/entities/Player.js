@@ -3,6 +3,7 @@ import Inventory from '../systems/Inventory.js';
 import { updateHud } from '../systems/events.js';
 import { playerState } from '../systems/playerState.js';
 import { MAGNOLIA_ROW, frameOf } from '../data/characters.js';
+import { touch, consumeTouch, clearTouchPresses } from '../systems/touchInput.js';
 
 export default class Player extends Phaser.GameObjects.Container {
     constructor(scene, x, y) {
@@ -36,6 +37,8 @@ export default class Player extends Phaser.GameObjects.Container {
             attack: Phaser.Input.Keyboard.KeyCodes.SPACE,
             switchWeapon: Phaser.Input.Keyboard.KeyCodes.Q
         });
+
+        clearTouchPresses();
 
         // Por último: se veio de outra cena, recupera vida e mochila
         this.loadState();
@@ -74,16 +77,23 @@ export default class Player extends Phaser.GameObjects.Container {
     }
 
     // ---------- Teclas ----------
+    // Cada uma vale pro teclado OU pro botão de toque da tela
     justPressedInteract() {
-        return Phaser.Input.Keyboard.JustDown(this.keys.interact);
+        const key = Phaser.Input.Keyboard.JustDown(this.keys.interact);
+        const tap = consumeTouch('interact');
+        return key || tap;
     }
 
     justPressedAttack() {
-        return Phaser.Input.Keyboard.JustDown(this.keys.attack);
+        const key = Phaser.Input.Keyboard.JustDown(this.keys.attack);
+        const tap = consumeTouch('attack');
+        return key || tap;
     }
 
     justPressedSwitch() {
-        return Phaser.Input.Keyboard.JustDown(this.keys.switchWeapon);
+        const key = Phaser.Input.Keyboard.JustDown(this.keys.switchWeapon);
+        const tap = consumeTouch('switchWeapon');
+        return key || tap;
     }
 
     // ---------- Ataque ----------
@@ -181,10 +191,10 @@ export default class Player extends Phaser.GameObjects.Container {
         let dx = 0;
         let dy = 0;
 
-        if (this.keys.left.isDown) dx--;
-        if (this.keys.right.isDown) dx++;
-        if (this.keys.up.isDown) dy--;
-        if (this.keys.down.isDown) dy++;
+        if (this.keys.left.isDown || touch.left) dx--;
+        if (this.keys.right.isDown || touch.right) dx++;
+        if (this.keys.up.isDown || touch.up) dy--;
+        if (this.keys.down.isDown || touch.down) dy++;
 
         if (dx < 0) this.facing = 'left';
         else if (dx > 0) this.facing = 'right';
