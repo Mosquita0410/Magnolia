@@ -73,7 +73,7 @@ export const TALKS = [
     },
     {
         id: 'escrivaninha', rect: [3, 4, 2, 2.5],
-        lines: ['Contas. Contas. Mais contas.', 'Deve ter alguma coisa boa aqui no meio. Não tem.','Acgo que Deus colocou esse apocalipse pra eu não pagar minha fatura da Nubank.','Eles são piores que agiotas...']
+        lines: ['Contas. Contas. Mais contas.', 'Deve ter alguma coisa boa aqui no meio. Não tem.','Acho que Deus colocou esse apocalipse pra eu não pagar minha fatura da Nubank.','Eles são piores que agiotas...']
     },
     {
         id: 'guarda-roupa', rect: [3, 6, 2, 4],
