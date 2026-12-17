@@ -81,7 +81,7 @@ export const TALKS = [
     },
     {
         id: 'pia', rect: [20, 5, 2.4, 3],
-        lines: ['A água sai meio marrom.', 'Deve ser só o encanamento. Deve.']
+        lines: ['A água sai meio marrom.', 'Deve ser só o encanamento. Deve.', '']
     },
     {
         id: 'vaso', rect: [23, 5, 2, 3],
@@ -101,15 +101,15 @@ export const TALKS = [
     },
     {
         id: 'prateleira', rect: [18, 13, 3, 3.5],
-        lines: ['LIvros ruins auto ajuda.','Pai Rico, Pai Pobre. Augusto Cury. Pablo Maçal. A sutil arte de ligar o f*da-se. Os Segredis da mente milionária.', 'Livros ruins pra quem esta desesperado e na merda.', 'Minha mãe que comprou, acredito que ela sequer leu algum.', 'Era apenas para se convencer que estava fazendo algo de bom para ela, pelo menos uma única vez da sua vida miserável, mas não funcionou.', 'Eu não sinto sua falta, não sinto falta de nada, não sinto falta de ninguém.']
+        lines: ['LIvros ruins auto ajuda.','Pai Rico, Pai Pobre. Augusto Cury. Pablo Maçal. A sutil arte de ligar o f*da-se. Os Segredos da mente milionária.', 'Livros ruins pra quem está desesperado e na merda.', 'Minha mãe que comprou, acredito que ela sequer leu algum.', 'Era apenas para se convencer que estava fazendo algo de bom para ela, pelo menos uma única vez da sua vida miserável, mas não funcionou.', 'Eu não sinto sua falta, não sinto falta de nada, não sinto falta de ninguém.']
     },
     {
         id: 'estante', rect: [21, 13, 2, 4],
-        lines: ['Livros que eu nunca li.', 'Comprei pra encher parede.']
+        lines: ['Livros que eu nunca li.', 'Comprei pra encher parede.', 'Pra não dizer que eu não li nenhum, eu li um.', '50 tons de cinza.', 'Eu gosto de livro safado...']
     },
     {
         id: 'tv-sala', rect: [23, 13.4, 5, 3.2],
-        lines: ['Sem sinal há dias.', 'Nem o jornal quer falar do que está acontecendo.']
+        lines: ['Sem sinal há dias.', 'Nem o jornal quer falar do que está acontecendo.','As vezes eu sinto falta daquele alerto de emergência que tocava na TV. Tanana Tananananananananananananana.']
     },
     {
         id: 'sofa', rect: [23, 16, 5.8, 2.2],
