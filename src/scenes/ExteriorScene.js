@@ -272,7 +272,7 @@ export default class ExteriorScene extends Phaser.Scene {
                 lines: null
             })
         );
-        this.debugRects.push({ kind: 'door', rect: HOUSE.door });
+        this.debugRects.push({ kind: 'door', rect: HOUSE.door, label: 'casa' });
     }
 
     // ---------- Objetos de examinar ----------
@@ -280,9 +280,9 @@ export default class ExteriorScene extends Phaser.Scene {
         for (const talk of TALKS) {
             const w = toWorld(talk.rect);
             this.interactables.push(
-                new Interactable(this, w.x, w.y, w.width, w.height, { id: talk.id })
+                new Interactable(this, w.x, w.y, w.width, w.height, { id: talk.id, lines: talk.lines })
             );
-            this.debugRects.push({ kind: 'talk', rect: talk.rect });
+            this.debugRects.push({ kind: 'talk', rect: talk.rect, label: talk.id });
         }
     }
 
@@ -291,7 +291,7 @@ export default class ExteriorScene extends Phaser.Scene {
         const w = toWorld(EXIT.rect);
         this.exitZone = this.add.zone(w.x, w.y, w.width, w.height);
         this.physics.add.existing(this.exitZone, true);
-        this.debugRects.push({ kind: 'exit', rect: EXIT.rect });
+        this.debugRects.push({ kind: 'exit', rect: EXIT.rect, label: 'saida' });
     }
 
     // ---------- Itens e zumbis ----------
@@ -324,7 +324,7 @@ export default class ExteriorScene extends Phaser.Scene {
 
     getNearbyTalk() {
         return this.interactables.find((item) =>
-            item.lines?.length && this.physics.overlap(this.player, item.zone)
+            this.physics.overlap(this.player, item.zone)
         );
     }
 
@@ -467,11 +467,22 @@ export default class ExteriorScene extends Phaser.Scene {
     // F2: áreas de depuração transparentes | F3: grade com as coordenadas em tiles
     createDebug() {
         const colors = this.add.graphics().setDepth(90);
+        const labels = [];
 
         for (const r of this.debugRects) {
             const w = toWorld(r.rect);
             colors.fillStyle(DEBUG_COLORS[r.kind], 0);
             colors.fillRect(w.x - w.width / 2, w.y - w.height / 2, w.width, w.height);
+
+            if (r.label) {
+                labels.push(
+                    this.add.text(w.x - w.width / 2 + 2, w.y - w.height / 2 + 2, r.label, {
+                        fontSize: '9px',
+                        color: '#ffffff',
+                        backgroundColor: '#000000aa'
+                    }).setDepth(91)
+                );
+            }
         }
 
         const legend = this.add.text(952, 8, [
@@ -509,7 +520,7 @@ export default class ExteriorScene extends Phaser.Scene {
             }
         }
 
-        const colorObjects = [colors, legend];
+        const colorObjects = [colors, legend, ...labels];
         let showColors = true;
         let showGrid = false;
 

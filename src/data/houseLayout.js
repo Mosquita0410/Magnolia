@@ -51,21 +51,70 @@ export const FURNITURE = [
 // Objetos que ela pode examinar (tecla E). A zona precisa passar um pouco
 // da borda do móvel, pro lado em que ela chega.
 export const TALKS = [
-    { id: 'geladeira', rect: [5, 13, 2, 4] },
-    { id: 'fogao', rect: [3, 14, 2, 3] },
-    { id: 'cama', rect: [5, 4, 2, 5] },
-    { id: 'tv-quarto', rect: [7.5, 4, 3, 3] },
-    { id: 'escrivaninha', rect: [3, 4, 2, 2.5] },
-    { id: 'guarda-roupa', rect: [3, 6, 2, 4] },
-    { id: 'pia', rect: [20, 5, 2.4, 3] },
-    { id: 'vaso', rect: [23, 5, 2, 3] },
-    { id: 'banheira', rect: [23.9, 6, 3.1, 4] },
-    { id: 'relogio', rect: [10, 14.5, 2.5, 3.2] },
-    { id: 'janela', rect: [15.5, 5, 3, 3.2] },
-    { id: 'prateleira', rect: [18, 13, 3, 3.5] },
-    { id: 'estante', rect: [21, 13, 2, 4] },
-    { id: 'tv-sala', rect: [23, 13.4, 5, 3.2] },
-    { id: 'sofa', rect: [23, 16, 5.8, 2.2] }
+    {
+        id: 'geladeira', rect: [5, 13, 2, 4],
+        lines: [
+            'A geladeira está vazia.',
+            'Nem uma latinha esquecida. Que maravilha.',
+            'Tá bom, vou ter que sair de casa. Que ódio.'
+        ]
+    },
+    {
+        id: 'fogao', rect: [3, 14, 2, 3],
+        lines: ['Nem lembro da última vez que cozinhei algo que não fosse miojo.']
+    },
+    {
+        id: 'cama', rect: [5, 4, 2, 5],
+        lines: ['Desfeita desde sempre.']
+    },
+    {
+        id: 'tv-quarto', rect: [7.5, 4, 3, 3],
+        lines: ['Só chiado.', 'Pelo menos é companhia.']
+    },
+    {
+        id: 'escrivaninha', rect: [3, 4, 2, 2.5],
+        lines: ['Contas. Contas. Mais contas.', 'Deve ter alguma coisa boa aqui no meio. Não tem.']
+    },
+    {
+        id: 'guarda-roupa', rect: [3, 6, 2, 4],
+        lines: ['Tudo preto. Combina com meu humor.']
+    },
+    {
+        id: 'pia', rect: [20, 5, 2.4, 3],
+        lines: ['A água sai meio turva.', 'Deve ser só o encanamento. Deve.']
+    },
+    {
+        id: 'vaso', rect: [23, 5, 2, 3],
+        lines: ['Não vou comentar.']
+    },
+    {
+        id: 'banheira', rect: [23.9, 6, 3.1, 4],
+        lines: ['Faz tempo que não uso.', 'Tomo banho de balde, igual gente chique.']
+    },
+    {
+        id: 'relogio', rect: [10, 14.5, 2.5, 3.2],
+        lines: ['Parou. Não sei quando.', 'Faz diferença?']
+    },
+    {
+        id: 'janela', rect: [15.5, 5, 3, 3.2],
+        lines: ['O mato cresceu até a cerca.', 'Nem lembro quando foi a última vez que cortei.']
+    },
+    {
+        id: 'prateleira', rect: [18, 13, 3, 3.5],
+        lines: ['Uma planta que ainda não morreu.', 'Milagre.']
+    },
+    {
+        id: 'estante', rect: [21, 13, 2, 4],
+        lines: ['Livros que eu nunca li.', 'Comprei pra encher parede.']
+    },
+    {
+        id: 'tv-sala', rect: [23, 13.4, 5, 3.2],
+        lines: ['Sem sinal há dias.', 'Nem o jornal quer falar do que está acontecendo.']
+    },
+    {
+        id: 'sofa', rect: [23, 16, 5.8, 2.2],
+        lines: ['O sofá tem o formato da minha bunda. Esse é o único investimento que deu certo.']
+    }
 ];
 
 // Portas. destino = nome da cena | spawn = ponto onde ela aparece lá

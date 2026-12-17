@@ -100,13 +100,19 @@ for (const [key, cols] of Object.entries(walks)) {
         // Geladeira
         this.addObstacle(1100, 600, 80, 80, 0x4a4a3a);
         this.addInteractable(1100, 600, 140, 140, {
-            id: 'geladeira'
+            id: 'geladeira',
+            lines: [
+                'A geladeira está vazia.',
+                'Nem uma latinha esquecida. Que maravilha.',
+                'Tá bom, vou ter que sair de casa. Que ódio.'
+            ]
         });
 
         // Espelho
         this.addObstacle(400, 700, 60, 100, 0x5a6a7a);
         this.addInteractable(400, 700, 120, 160, {
-            id: 'espelho'
+            id: 'espelho',
+            lines: ['Eu continuo igual. Só mais cansada.']
         });
         
 
@@ -171,7 +177,6 @@ for (const [key, cols] of Object.entries(walks)) {
 
     getNearbyInteractable() {
         return this.interactables.find(item =>
-            item.lines?.length &&
             this.physics.overlap(this.player, item.zone)
         );
     }
